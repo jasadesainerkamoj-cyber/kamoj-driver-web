@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,9 +8,9 @@
 body{font-family:Arial;background:#111;color:#fff;padding:15px}
 h1{color:#FFD700}
 .card{background:#222;padding:15px;border-radius:12px;margin:10px 0;border-left:5px solid #FFD700}
-button{background:#FFD700;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
+button{background:#FFD700;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;cursor:pointer;margin:5px}
 .order{border-left-color:#00ff88}.driver{border-left-color:#00aaff}
-#status{color:#00ff88}
+#status{color:#00ff88;font-weight:bold}
 </style>
 </head>
 <body>
@@ -19,17 +18,15 @@ button{background:#FFD700;border:none;padding:10px 20px;border-radius:8px;font-w
 <p id="status">Menunggu order...</p>
 <button onclick="mintaNotif()">🔔 AKTIFKAN NOTIFIKASI</button>
 <button onclick="loadData()">🔄 Refresh</button>
-<p><b>Auto-refresh tiap 10 detik + Bunyi!</b></p>
+<p>Auto-refresh tiap 10 detik + Bunyi Ting!</p>
 <h2>📦 Order Masuk</h2><div id="orders">Loading...</div>
 <h2>🛵 Driver Daftar</h2><div id="drivers">Loading...</div>
-
 <script>
-const SUPABASE_URL = "PASTE_URL_SUPABASE_ABANG_DISINI";
-const SUPABASE_KEY = "PASTE_ANON_KEY_ABANG_DISINI";
+const SUPABASE_URL = "https://gwacweipbruowlijyfas.supabase.co";
+const SUPABASE_KEY = "sb_publishable_yzIcfHdgxPIIvsRNCQuD_A_oYlaspDo";
 let lastOrderCount = 0;
 let lastDriverCount = 0;
 let firstLoad = true;
-
 function bunyi(){
   const ctx = new (window.AudioContext||window.webkitAudioContext)();
   const o = ctx.createOscillator(); const g = ctx.createGain();
@@ -41,8 +38,8 @@ function bunyi(){
 }
 function mintaNotif(){
   Notification.requestPermission().then(p=>{
-    if(p==="granted"){ alert("Notif AKTIF! Nanti kalau ada order, HP bunyi + popup!"); }
-    else{ alert("Notif belum diizinkan, coba izinkan di browser!"); }
+    if(p==="granted"){ alert("Notif AKTIF! Kalau ada order, HP bunyi + popup!"); }
+    else{ alert("Belum diizinkan, coba Allow di browser!"); }
   });
 }
 async function loadData(){
@@ -51,19 +48,18 @@ async function loadData(){
   const d = await fetch(SUPABASE_URL+"/rest/v1/drivers?select=*&order=created_at.desc",{headers}).then(r=>r.json());
   document.getElementById("orders").innerHTML = o.length? o.map(x=>`<div class="card order"><b>${x.nama||x.customer_name||'Customer'}</b><br>📍 ${x.dari||x.pickup||''} ➡️ ${x.ke||x.destination||''}<br>📞 ${x.no_wa||x.phone||''}<br>💰 ${x.harga||''} | Status: ${x.status||'baru'}<br><small>${x.created_at||''}</small></div>`).join("") : "Belum ada order";
   document.getElementById("drivers").innerHTML = d.length? d.map(x=>`<div class="card driver"><b>${x.nama||x.name||''}</b><br>📞 ${x.no_wa||x.phone||''} | Motor: ${x.motor||x.vehicle||''}<br>Plat: ${x.plat||''} | Status: ${x.status||'pending'}<br><small>${x.created_at||''}</small></div>`).join("") : "Belum ada driver";
-
-  // CEK NOTIF
   if(!firstLoad){
     if(o.length > lastOrderCount){
       bunyi();
       document.title = `(${o.length-lastOrderCount}) ORDER BARU! - KamOj`;
-      if(Notification.permission==="granted"){ new Notification("🔥 ORDER BARU KamOj!",{body:`Ada ${o.length-lastOrderCount} order baru masuk! Cek Admin!`}); }
+      if(Notification.permission==="granted"){ new Notification("🔥 ORDER BARU KamOj!",{body:`Ada ${o.length-lastOrderCount} order baru masuk!`}); }
       alert(`🔥 ADA ORDER BARU! ${o.length-lastOrderCount} order masuk!`);
       document.getElementById("status").innerText = "🔥 ADA ORDER BARU!";
     }
     if(d.length > lastDriverCount){
       bunyi();
-      if(Notification.permission==="granted"){ new Notification("🛵 DRIVER BARU DAFTAR!",{body:"Ada driver baru daftar! Cek Admin!"}); }
+      if(Notification.permission==="granted"){ new Notification("🛵 DRIVER BARU DAFTAR!",{body:"Ada driver baru daftar!"}); }
+      alert("🛵 ADA DRIVER BARU DAFTAR!");
     }
   }
   lastOrderCount = o.length; lastDriverCount = d.length; firstLoad = false;
