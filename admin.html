@@ -1,35 +1,75 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin KamOj</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>Admin KamOj 👑</title>
+<style>
+body{font-family:Arial;background:#111;color:#fff;padding:15px}
+h1{color:#FFD700}
+.card{background:#222;padding:15px;border-radius:12px;margin:10px 0;border-left:5px solid #FFD700}
+button{background:#FFD700;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
+.order{border-left-color:#00ff88}.driver{border-left-color:#00aaff}
+#status{color:#00ff88}
+</style>
 </head>
-<body class="bg-gray-100">
-<header class="bg-black text-white p-4"><div class="max-w-3xl mx-auto flex justify-between"><h1 class="font-black text-xl">Admin KamOj 👑</h1><a href="index.html" class="bg-white text-black px-3 py-1 rounded-full text-sm font-bold">← Web</a></div></header>
-<main class="max-w-3xl mx-auto p-4 space-y-4">
-<div class="bg-white p-4 rounded-2xl shadow">
-<div class="flex justify-between items-center"><h2 class="font-bold text-lg">Orderan Masuk 📦</h2><button onclick="loadAll()" class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">Refresh</button></div>
-<div id="orders" class="mt-3 space-y-2 text-sm">Loading...</div>
-</div>
-<div class="bg-white p-4 rounded-2xl shadow">
-<h2 class="font-bold text-lg">Pendaftar Driver 🛵</h2>
-<div id="drivers" class="mt-3 space-y-2 text-sm">Loading...</div>
-</div>
-</main>
+<body>
+<h1>Admin KamOj 👑</h1>
+<p id="status">Menunggu order...</p>
+<button onclick="mintaNotif()">🔔 AKTIFKAN NOTIFIKASI</button>
+<button onclick="loadData()">🔄 Refresh</button>
+<p><b>Auto-refresh tiap 10 detik + Bunyi!</b></p>
+<h2>📦 Order Masuk</h2><div id="orders">Loading...</div>
+<h2>🛵 Driver Daftar</h2><div id="drivers">Loading...</div>
+
 <script>
-const supabaseClient = supabase.createClient("https://gwacweipbruowlijyfas.supabase.co","sb_publishable_yzIcfHdgxPIIvsRNCQuD_A_oYlaspDo");
-async function loadAll(){
-  const {data:o}=await supabaseClient.from('orders').select('*').order('id',{ascending:false});
-  document.getElementById('orders').innerHTML=!o||!o.length?'Belum ada orderan':o.map(x=>`<div class="border p-3 rounded-xl"><b>${x.tipe} - ${x.nama} (${x.wa})</b><br>${x.jemput} → ${x.tujuan}<br>${x.detail||''}<br><span class="bg-yellow-100 px-2 rounded">${x.status}</span> <button onclick="updOrder(${x.id},'selesai')" class="bg-green-500 text-white px-2 rounded">Selesai</button> <button onclick="updOrder(${x.id},'batal')" class="bg-red-500 text-white px-2 rounded">Batal</button> <a href="https://wa.me/${x.wa}" class="bg-black text-white px-2 rounded">WA</a></div>`).join('');
-  const {data:d}=await supabaseClient.from('drivers').select('*').order('id',{ascending:false});
-  document.getElementById('drivers').innerHTML=!d||!d.length?'Belum ada pendaftar':d.map(x=>`<div class="border p-3 rounded-xl"><b>${x.nama} - ${x.wa}</b><br>${x.kendaraan} | ${x.domisili}<br><span class="bg-yellow-100 px-2 rounded">${x.status}</span> <button onclick="updDriver(${x.id},'aktif')" class="bg-green-500 text-white px-2 rounded">ACC ✅</button> <button onclick="updDriver(${x.id},'tolak')" class="bg-red-500 text-white px-2 rounded">Tolak</button></div>`).join('');
+const SUPABASE_URL = "PASTE_URL_SUPABASE_ABANG_DISINI";
+const SUPABASE_KEY = "PASTE_ANON_KEY_ABANG_DISINI";
+let lastOrderCount = 0;
+let lastDriverCount = 0;
+let firstLoad = true;
+
+function bunyi(){
+  const ctx = new (window.AudioContext||window.webkitAudioContext)();
+  const o = ctx.createOscillator(); const g = ctx.createGain();
+  o.connect(g); g.connect(ctx.destination);
+  o.frequency.value=880; o.type='sine';
+  g.gain.setValueAtTime(0.5, ctx.currentTime);
+  o.start(); o.stop(ctx.currentTime+0.6);
+  setTimeout(()=>{ const o2=ctx.createOscillator(); o2.connect(g); o2.frequency.value=1200; o2.start(); o2.stop(ctx.currentTime+0.6); },300);
 }
-async function updOrder(id,s){await supabaseClient.from('orders').update({status:s}).eq('id',id);loadAll();}
-async function updDriver(id,s){await supabaseClient.from('drivers').update({status:s}).eq('id',id);loadAll();}
-loadAll();
+function mintaNotif(){
+  Notification.requestPermission().then(p=>{
+    if(p==="granted"){ alert("Notif AKTIF! Nanti kalau ada order, HP bunyi + popup!"); }
+    else{ alert("Notif belum diizinkan, coba izinkan di browser!"); }
+  });
+}
+async function loadData(){
+  const headers={apikey:SUPABASE_KEY, Authorization:"Bearer "+SUPABASE_KEY};
+  const o = await fetch(SUPABASE_URL+"/rest/v1/orders?select=*&order=created_at.desc",{headers}).then(r=>r.json());
+  const d = await fetch(SUPABASE_URL+"/rest/v1/drivers?select=*&order=created_at.desc",{headers}).then(r=>r.json());
+  document.getElementById("orders").innerHTML = o.length? o.map(x=>`<div class="card order"><b>${x.nama||x.customer_name||'Customer'}</b><br>📍 ${x.dari||x.pickup||''} ➡️ ${x.ke||x.destination||''}<br>📞 ${x.no_wa||x.phone||''}<br>💰 ${x.harga||''} | Status: ${x.status||'baru'}<br><small>${x.created_at||''}</small></div>`).join("") : "Belum ada order";
+  document.getElementById("drivers").innerHTML = d.length? d.map(x=>`<div class="card driver"><b>${x.nama||x.name||''}</b><br>📞 ${x.no_wa||x.phone||''} | Motor: ${x.motor||x.vehicle||''}<br>Plat: ${x.plat||''} | Status: ${x.status||'pending'}<br><small>${x.created_at||''}</small></div>`).join("") : "Belum ada driver";
+
+  // CEK NOTIF
+  if(!firstLoad){
+    if(o.length > lastOrderCount){
+      bunyi();
+      document.title = `(${o.length-lastOrderCount}) ORDER BARU! - KamOj`;
+      if(Notification.permission==="granted"){ new Notification("🔥 ORDER BARU KamOj!",{body:`Ada ${o.length-lastOrderCount} order baru masuk! Cek Admin!`}); }
+      alert(`🔥 ADA ORDER BARU! ${o.length-lastOrderCount} order masuk!`);
+      document.getElementById("status").innerText = "🔥 ADA ORDER BARU!";
+    }
+    if(d.length > lastDriverCount){
+      bunyi();
+      if(Notification.permission==="granted"){ new Notification("🛵 DRIVER BARU DAFTAR!",{body:"Ada driver baru daftar! Cek Admin!"}); }
+    }
+  }
+  lastOrderCount = o.length; lastDriverCount = d.length; firstLoad = false;
+}
+loadData();
+setInterval(loadData, 10000);
 </script>
 </body>
 </html>
