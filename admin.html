@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin KamOj</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-gray-100">
+<header class="bg-black text-white p-4"><div class="max-w-3xl mx-auto flex justify-between"><h1 class="font-black text-xl">Admin KamOj 👑</h1><a href="index.html" class="bg-white text-black px-3 py-1 rounded-full text-sm font-bold">← Web</a></div></header>
+<main class="max-w-3xl mx-auto p-4 space-y-4">
+<div class="bg-white p-4 rounded-2xl shadow">
+<div class="flex justify-between items-center"><h2 class="font-bold text-lg">Orderan Masuk 📦</h2><button onclick="loadAll()" class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">Refresh</button></div>
+<div id="orders" class="mt-3 space-y-2 text-sm">Loading...</div>
+</div>
+<div class="bg-white p-4 rounded-2xl shadow">
+<h2 class="font-bold text-lg">Pendaftar Driver 🛵</h2>
+<div id="drivers" class="mt-3 space-y-2 text-sm">Loading...</div>
+</div>
+</main>
+<script>
+const supabaseClient = supabase.createClient("https://gwacweipbruowlijyfas.supabase.co","sb_publishable_yzIcfHdgxPIIvsRNCQuD_A_oYlaspDo");
+async function loadAll(){
+  const {data:o}=await supabaseClient.from('orders').select('*').order('id',{ascending:false});
+  document.getElementById('orders').innerHTML=!o||!o.length?'Belum ada orderan':o.map(x=>`<div class="border p-3 rounded-xl"><b>${x.tipe} - ${x.nama} (${x.wa})</b><br>${x.jemput} → ${x.tujuan}<br>${x.detail||''}<br><span class="bg-yellow-100 px-2 rounded">${x.status}</span> <button onclick="updOrder(${x.id},'selesai')" class="bg-green-500 text-white px-2 rounded">Selesai</button> <button onclick="updOrder(${x.id},'batal')" class="bg-red-500 text-white px-2 rounded">Batal</button> <a href="https://wa.me/${x.wa}" class="bg-black text-white px-2 rounded">WA</a></div>`).join('');
+  const {data:d}=await supabaseClient.from('drivers').select('*').order('id',{ascending:false});
+  document.getElementById('drivers').innerHTML=!d||!d.length?'Belum ada pendaftar':d.map(x=>`<div class="border p-3 rounded-xl"><b>${x.nama} - ${x.wa}</b><br>${x.kendaraan} | ${x.domisili}<br><span class="bg-yellow-100 px-2 rounded">${x.status}</span> <button onclick="updDriver(${x.id},'aktif')" class="bg-green-500 text-white px-2 rounded">ACC ✅</button> <button onclick="updDriver(${x.id},'tolak')" class="bg-red-500 text-white px-2 rounded">Tolak</button></div>`).join('');
+}
+async function updOrder(id,s){await supabaseClient.from('orders').update({status:s}).eq('id',id);loadAll();}
+async function updDriver(id,s){await supabaseClient.from('drivers').update({status:s}).eq('id',id);loadAll();}
+loadAll();
+</script>
+</body>
+</html>
