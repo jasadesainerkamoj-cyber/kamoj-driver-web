@@ -3,63 +3,142 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KamOj - Ojek Kamora</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KamOj - Ojol Kamora</title>
 <style>
-body{font-family:Arial;background:#000;color:#fff;padding:15px;max-width:500px;margin:auto}
-h1{color:#FF0000;text-align:center;font-size:38px;margin-bottom:0}
-.sub{text-align:center;color:#ccc}
-.card{background:#1A1A1A;padding:18px;border-radius:15px;margin:15px 0;border:2px solid #FF0000}
-.card h2{color:#FF0000}
-input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#000;color:#fff;box-sizing:border-box}
-button{background:#FF0000;color:#fff;border:none;padding:14px;width:100%;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
-.topbar{background:#FF0000;padding:10px;text-align:center;font-weight:bold;border-radius:10px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#000;color:#fff}
+.header{background:#000;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #FF0000;position:sticky;top:0;z-index:99}
+.logo{font-size:28px;font-weight:900;color:#FF0000}
+.logo span{color:#fff}
+.hamburger{font-size:28px;background:none;border:none;color:#fff;cursor:pointer;padding:5px 10px}
+.menu{display:none;position:absolute;top:65px;right:15px;background:#111;border:2px solid #FF0000;border-radius:16px;width:240px;z-index:100;overflow:hidden}
+.menu a{display:block;padding:14px 16px;color:#fff;text-decoration:none;border-bottom:1px solid #333;font-weight:700}
+.menu a:hover{background:#FF0000}
+.hero{padding:30px 20px;text-align:center}
+.hero h1{font-size:32px;line-height:1.2}
+.hero h1 b{color:#FF0000}
+.hero p{color:#ccc;margin:12px 0 20px}
+.card{background:#111;border:2px solid #FF0000;border-radius:20px;padding:20px;max-width:480px;margin:0 auto}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{flex:1;padding:12px;border-radius:12px;border:1px solid #333;background:#222;color:#fff;font-weight:800;cursor:pointer}
+.tab.active{background:#FF0000;color:#fff}
+label{font-size:13px;color:#aaa;display:block;margin-top:12px;margin-bottom:5px;text-align:left}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#000;color:#fff;font-size:15px}
+.btn{width:100%;margin-top:18px;padding:15px;background:#FF0000;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:900;cursor:pointer}
+.info{display:flex;gap:10px;margin-top:18px}
+.info div{flex:1;background:#000;border:1px solid #333;border-radius:12px;padding:10px;text-align:center;font-size:12px}
+.info b{display:block;color:#FF0000;font-size:15px}
+.layanan{max-width:480px;margin:25px auto;padding:0 20px}
+.layanan h2{font-size:20px;margin-bottom:12px}
+.layanan h2 b{color:#FF0000}
+.item{background:#111;border:1px solid #333;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.item.active{border-color:#FF0000;background:#1a0000}
+.item b{font-size:16px}
+.item span{font-size:12px;color:#aaa;display:block;margin-top:3px}
+.harga{color:#FF0000;font-weight:900;font-size:15px;text-align:right}
+.box{max-width:480px;margin:20px auto;background:#111;border:1px solid #333;border-radius:20px;padding:20px}
+.box h3{color:#FF0000}
+.box.member{border:2px solid #FF0000}
+.small{font-size:12px;color:#aaa;margin-top:6px;text-align:center}
 </style>
 </head>
 <body>
-<div class="topbar">🔥 KamOj - OJEK KAMORA 🔥</div>
-<h1>🛵 KamOj</h1>
-<p class="sub">Cepat • Aman • Murah</p>
-<div class="card">
-<h2>🚀 Pesan Sekarang</h2>
-<input id="o_nama" placeholder="Nama Kamu">
-<input id="o_wa" placeholder="No WA Kamu, contoh 081298015363">
-<input id="o_dari" placeholder="Dari mana? contoh Kamora">
-<input id="o_ke" placeholder="Ke mana? contoh Timika">
-<button onclick="kirimOrder()">PESAN OJEK 🚀</button>
-<p id="o_msg"></p>
+
+<div class="header">
+<div class="logo">Kam<span>Oj</span></div>
+<button class="hamburger" onclick="toggleMenu()">☰</button>
+<div class="menu" id="menu">
+<a href="#" onclick="pilihMenu('Ojol')">🛵 Ojol - Antar Orang</a>
+<a href="#" onclick="pilihMenu('Kurir')">📦 Kurir - Antar Barang</a>
+<a href="#" onclick="pilihMenu('Jastip')">🛒 Jastip - Titip Belanja</a>
+<a href="#layanan">📋 Daftar Layanan</a>
+<a href="#member">👤 Daftar Jadi Member</a>
+<a href="#daftar">🏍️ Jadi Driver</a>
 </div>
-<div class="card">
-<h2>💰 Jadi Driver KamOj</h2>
-<input id="d_nama" placeholder="Nama Driver">
-<input id="d_wa" placeholder="No WA Driver">
-<input id="d_motor" placeholder="Motor, contoh Beat Hitam">
-<input id="d_plat" placeholder="Plat, contoh PA 1234">
-<button onclick="daftarDriver()">DAFTAR JADI DRIVER 🛵</button>
-<p id="d_msg"></p>
 </div>
-<p style="text-align:center"><small>KamOj © 2026 - Kamora, Papua</small></p>
+
+<div class="hero">
+<h1>Pesan Ojek di Kamora<br><b>Cepat, Murah, Aman.</b></h1>
+<p>Ojol, Kurir & Jastip dalam 1 app. Langsung masuk WA Admin.</p>
+
+<div class="card">
+<div class="tabs">
+<button class="tab active" onclick="pilihMenu('Ojol')">🛵 OJOL</button>
+<button class="tab" onclick="pilihMenu('Kurir')">📦 KURIR</button>
+<button class="tab" onclick="pilihMenu('Jastip')">🛒 JASTIP</button>
+</div>
+<label>Layanan</label><input id="layanan" value="Ojol" readonly>
+<label>Dari Mana?</label><input id="dari" placeholder="Contoh: Kamora, depan pasar">
+<label>Mau Ke Mana?</label><input id="ke" placeholder="Contoh: Timika, RSUD">
+<label id="labelBarang" style="display:none">Barang / Titipan Apa?</label>
+<input id="barang" placeholder="Titip apa?" style="display:none">
+<label>Nama Kamu</label><input id="nama" placeholder="Nama lengkap">
+<label>No WA Kamu</label><input id="wa" placeholder="0812xxxx">
+<button class="btn" onclick="kirimOrder()">PESAN VIA WA →</button>
+<div class="info"><div><b>Rp 15rb</b>Mulai dari</div><div><b>~5 Menit</b>Driver Datang</div><div><b>24 Jam</b>Siap Jalan</div></div>
+</div>
+</div>
+
+<div class="layanan" id="layanan">
+<h2>Daftar <b>Layanan</b></h2>
+<div class="item active" onclick="pilihMenu('Ojol')"><div><b>🛵 Ojol - Antar Orang</b><span>Kamora ⇄ Timika, antar jemput</span></div><div class="harga">Rp 15rb<br><span style="color:#aaa;font-weight:400">Mulai</span></div></div>
+<div class="item" onclick="pilihMenu('Kurir')"><div><b>📦 Kurir - Antar Barang</b><span>Paket, makanan, dokumen</span></div><div class="harga">Rp 10rb<br><span style="color:#aaa;font-weight:400">Mulai</span></div></div>
+<div class="item" onclick="pilihMenu('Jastip')"><div><b>🛒 Jastip - Titip Belanja</b><span>Titip belanja di Timika</span></div><div class="harga">Rp 20rb<br><span style="color:#aaa;font-weight:400">Mulai</span></div></div>
+</div>
+
+<div class="box member" id="member">
+<h3>👤 Daftar Jadi Member KamOj</h3>
+<p class="small">Daftar member, langsung WA ke Admin!</p>
+<label>Nama Lengkap</label><input id="mNama" placeholder="Nama lengkap">
+<label>No WA</label><input id="mWa" placeholder="0812xxxx">
+<label>Alamat / Kampung</label><input id="mAlamat" placeholder="Contoh: Kamora, Blok B">
+<button class="btn" onclick="daftarMember()">DAFTAR MEMBER VIA WA →</button>
+</div>
+
+<div class="box" id="daftar">
+<h3>🏍️ Jadi Driver KamOj</h3>
+<p class="small">Daftar driver, langsung WA ke Admin!</p>
+<label>Nama Driver</label><input id="dNama" placeholder="Nama lengkap">
+<label>No WA</label><input id="dWa" placeholder="0812xxxx">
+<label>Motor</label><input id="dMotor" placeholder="Contoh: Beat Merah">
+<button class="btn" onclick="daftarDriver()">DAFTAR DRIVER VIA WA →</button>
+</div>
+
 <script>
-const SUPABASE_URL = "https://gwacweipbruowlijyfas.supabase.co";
-const SUPABASE_KEY = "sb_publishable_yzIcfHdgxPIIvsRNCQuD_A_oYlaspDo";
-const HEADERS = {"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
-async function kirimOrder(){
-  const nama=document.getElementById("o_nama").value;
-  const no_wa=document.getElementById("o_wa").value;
-  const dari=document.getElementById("o_dari").value;
-  const ke=document.getElementById("o_ke").value;
-  if(!nama||!no_wa||!dari||!ke){ alert("Isi semua dulu bang!"); return; }
-  const res = await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:HEADERS,body:JSON.stringify({nama,no_wa,dari,ke,status:"baru"})});
-  if(res.ok){ alert("✅ Pesanan Berhasil! Tunggu driver hubungi!"); } else{ alert("Gagal: "+await res.text()); }
+// GANTI NOMOR INI PAKE NOMOR WA ABANG! Format: 62 + nomor tanpa 0. Contoh: 0812 jadi 62812...
+const WA_ADMIN = "6281234567890";
+
+let layananAktif="Ojol";
+function toggleMenu(){let m=document.getElementById('menu'); m.style.display=m.style.display==="block"?"none":"block";}
+function pilihMenu(l){
+ layananAktif=l; document.getElementById('layanan').value=l;
+ document.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('active',t.innerText.includes(l.toUpperCase()))});
+ document.querySelectorAll('.item').forEach(it=>{it.classList.toggle('active',it.innerText.includes(l))});
+ let show=l!=="Ojol";
+ document.getElementById('labelBarang').style.display=show?"block":"none";
+ document.getElementById('barang').style.display=show?"block":"none";
+ document.getElementById('barang').placeholder = l==="Kurir" ? "Barang apa? Contoh: Paket 1kg" : "Titip apa? Contoh: Titip belanja di Timika";
+ document.getElementById('menu').style.display="none";
+ window.scrollTo({top:0,behavior:'smooth'});
 }
-async function daftarDriver(){
-  const nama=document.getElementById("d_nama").value;
-  const no_wa=document.getElementById("d_wa").value;
-  const motor=document.getElementById("d_motor").value;
-  const plat=document.getElementById("d_plat").value;
-  if(!nama||!no_wa||!motor||!plat){ alert("Isi semua dulu bang!"); return; }
-  const res = await fetch(SUPABASE_URL+"/rest/v1/drivers",{method:"POST",headers:HEADERS,body:JSON.stringify({nama,no_wa,motor,plat,status:"pending"})});
-  if(res.ok){ alert("✅ Daftar Berhasil!"); } else{ alert("Gagal: "+await res.text()); }
+function kirimOrder(){
+ let dari=document.getElementById('dari').value, ke=document.getElementById('ke').value, nama=document.getElementById('nama').value, wa=document.getElementById('wa').value, barang=document.getElementById('barang').value;
+ if(!dari||!ke||!nama||!wa){alert("Isi semua dulu bang!");return;}
+ let pesan = "Halo KamOj! Mau pesan "+layananAktif+"%0A%0ANama: "+nama+"%0AWA: "+wa+"%0ADari: "+dari+"%0AKe: "+ke + (barang ? "%0ABarang/Titipan: "+barang : "");
+ window.open("https://wa.me/"+WA_ADMIN+"?text="+pesan,"_blank");
+}
+function daftarMember(){
+ let nama=document.getElementById('mNama').value, wa=document.getElementById('mWa').value, alamat=document.getElementById('mAlamat').value;
+ if(!nama||!wa){alert("Isi Nama + WA!");return;}
+ let pesan = "Halo KamOj! Mau Daftar MEMBER%0A%0ANama: "+nama+"%0AWA: "+wa+"%0AAlamat: "+alamat;
+ window.open("https://wa.me/"+WA_ADMIN+"?text="+pesan,"_blank");
+}
+function daftarDriver(){
+ let nama=document.getElementById('dNama').value, wa=document.getElementById('dWa').value, motor=document.getElementById('dMotor').value;
+ if(!nama||!wa){alert("Isi Nama + WA!");return;}
+ let pesan = "Halo KamOj! Mau Daftar DRIVER%0A%0ANama: "+nama+"%0AWA: "+wa+"%0AMotor: "+motor;
+ window.open("https://wa.me/"+WA_ADMIN+"?text="+pesan,"_blank");
 }
 </script>
 </body>
