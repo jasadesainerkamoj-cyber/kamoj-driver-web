@@ -14,13 +14,13 @@ body{background:#f2f2f2}
 .logo span{color:#ff0000}
 .logo small{font-size:8px;letter-spacing:3px;color:#fff;font-weight:400}
 .menu{font-size:24px;cursor:pointer;padding:5px 10px}
-.dropdown{display:none;position:absolute;right:12px;top:60px;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.3);width:230px;overflow:hidden;z-index:99}
+.dropdown{display:none;position:absolute;right:12px;top:60px;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.2);z-index:99}
 .dropdown a{display:block;padding:14px 16px;color:#000;text-decoration:none;font-size:14px;font-weight:700;border-bottom:1px solid #eee}
 .dropdown a:last-child{border-bottom:none}
 .dropdown a span{font-size:18px;margin-right:8px}
 .dropdown.show{display:block}
 .hero{background:#000;color:#fff;text-align:center;padding:28px 16px 22px;border-radius:0 0 18px 18px}
-.hero h1{font-size:24px}
+.hero h1{font-size:32px;color:#ff0000}
 .hero h1 span{color:#ff0000}
 .hero p{font-size:12px;color:#ccc;margin-top:6px;line-height:1.5}
 .card{background:#fff;margin:12px;border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start}
@@ -38,12 +38,12 @@ body{background:#f2f2f2}
 <body>
 
 <div class="header">
-  <div class="logo"><span>K</span>amOj<br><small>KAMORA OJEK</small></div>
-  <div class="menu" onclick="toggleMenu()">☰</div>
+  <div class="logo">KamOj<br><small>KAMORA OJEK</small></div>
+  <div class="menu" onclick="document.getElementById('menuDrop').classList.toggle('show')">☰</div>
   <div class="dropdown" id="menuDrop">
-    <a href="https://wa.me/628134595671?text=Halo%20KamOj,%20saya%20mau%20DAFTAR%20SEBAGAI%20DRIVER.%20Nama%20:%20%0AAlamat%20:%20Kamora%0AKendaraan%20:%20%0ANo%20HP%20:%20"><span>🛵</span> Daftar sebagai Driver</a>
-    <a href="https://wa.me/628134595671?text=Halo%20KamOj"><span>💬</span> Hubungi KamOj</a>
-    <a href="https://wa.me/628134595671?text=Halo%20KamOj,%20mau%20pesan%20Ojol"><span>📍</span> Pesan Ojol</a>
+    <a href="https://wa.me/6281345956717?text=Halo%20KamOj,%20saya%20mau%20DAFTAR%20SEBAGAI%20DRIVER.%20Nama%20saya:%20%0AAlamat:">👤 Daftar Driver</a>
+    <a href="https://wa.me/6281345956717?text=Halo%20KamOj"><span>💬</span> Hubungi KamOj</a>
+    <a href="https://wa.me/6281345956717?text=Halo%20KamOj,%20mau%20pesan%20Ojol"><span>🛵</span> Pesan Ojol</a>
   </div>
 </div>
 
@@ -56,8 +56,8 @@ body{background:#f2f2f2}
   <div class="icon">🛵</div>
   <div>
     <h3>Ojol</h3>
-    <p>Ojek Online Kamora - Timika.<br>Antar jemput cepat, harga mulai 10rb.</p>
-    <a class="btn btn-red" href="https://wa.me/628134595671?text=Halo%20KamOj,%20mau%20pesan%20Ojol">Pesan Ojol via WA →</a>
+    <p>Ojek Online Kamora - Timika.<br>Antar jemput cepat.</p>
+    <a class="btn btn-red" href="https://wa.me/6281345956717?text=Halo%20KamOj,%20mau%20pesan%20Ojol">Pesan Ojol via WA</a>
   </div>
 </div>
 
@@ -66,7 +66,7 @@ body{background:#f2f2f2}
   <div>
     <h3>Kurir</h3>
     <p>Kirim paket, dokumen & barang.<br>Kamora - Timika PP, aman & cepat.</p>
-    <a class="btn btn-orange" href="https://wa.me/628134595671?text=Halo%20KamOj,%20mau%20kirim%20Kurir">Pesan Kurir via WA →</a>
+    <a class="btn btn-orange" href="https://wa.me/6281345956717?text=Halo%20KamOj,%20mau%20kirim%20Kurir">Pesan Kurir via WA</a>
   </div>
 </div>
 
@@ -75,23 +75,25 @@ body{background:#f2f2f2}
   <div>
     <h3>Jastip</h3>
     <p>Titip belanja di Timika.<br>Makanan, obat, sparepart, dll.</p>
-    <a class="btn btn-blue" href="https://wa.me/628134595671?text=Halo%20KamOj,%20mau%20pesan%20Jastip">Pesan Jastip via WA →</a>
+    <a class="btn btn-blue" href="https://wa.me/6281345956717?text=Halo%20KamOj,%20mau%20pesan%20Jastip">Pesan Jastip via WA</a>
   </div>
 </div>
 
 <div class="footer">
-  <b>KamOj</b><br>
-  WA : 0813-4595-671<br>
-  kamojek.blackhard.my.id<br>
-  Setiap Hari 06.00 - 22.00 • Siaga Malam via WA
+  <b>KamOj - Kamora Ojek</b><br>
+  Ojol • Kurir • Jastip<br>
+  Kamora - Timika<br>
+  Jam Layanan: 07.00 - 21.00<br>
+  WA: 0813-4595-6717<br>
+  Chat WA untuk cek harga & pesan
 </div>
 
 <script>
-function toggleMenu(){document.getElementById('menuDrop').classList.toggle('show')}
-document.addEventListener('click',function(e){
-  if(!e.target.closest('.header')){document.getElementById('menuDrop').classList.remove('show')}
-});
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log('KamOj PWA Siap!'))
+      .catch((e) => console.log('Gagal:', e));
+  }
 </script>
 </body>
 </html>
