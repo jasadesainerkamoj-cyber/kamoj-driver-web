@@ -3,106 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KamOj - Ojol, Kurir, Jastip Kamora</title>
-<meta name="description" content="KamOj Ojol Kurir Jastip Kamora - Timika. Pesan via WA 08134595671">
-<link rel="manifest" href="/manifest.json">
+<title>KamOj - Kamora Ojek</title>
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f2f2f2;color:#111}
-header{background:#000;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:15px 18px;position:sticky;top:0;z-index:100}
-.logo{font-size:32px;font-weight:900;letter-spacing:1px}
-.logo span{color:#FF0000;font-size:38px}
-.logo small{display:block;font-size:11px;letter-spacing:4px;color:#ccc;font-weight:400}
-.hamburger{font-size:30px;cursor:pointer;background:none;border:none;color:#fff}
-.menu{position:fixed;top:0;right:-260px;width:260px;height:100%;background:#fff;box-shadow:-5px 0 20px rgba(0,0,0,.3);transition:.3s;z-index:200;padding:20px}
-.menu.open{right:0}
-.menu .close{font-size:28px;cursor:pointer;text-align:right}
-.menu h3{margin:15px 0 10px}
-.menu a{display:block;background:#000;color:#fff;text-decoration:none;padding:14px;border-radius:12px;margin-bottom:10px;font-weight:bold}
-.menu a:nth-child(3){background:#FF0000}
-.menu a:nth-child(4){background:#FF9900;color:#000}
-.menu a:nth-child(5){background:#007BFF}
-.menu small{color:#777}
-.hero{background:#000;color:#fff;text-align:center;padding:25px 15px 30px;border-radius:0 0 25px 25px}
-.hero h1{font-size:28px}
-.hero h1 span{color:#FF0000}
-.hero p{color:#ccc;margin-top:8px;font-size:14px;line-height:1.6}
-.card{background:#fff;margin:15px;border-radius:18px;padding:18px;display:flex;gap:15px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.card .icon{font-size:45px}
-.card h2{font-size:20px}
-.card p{font-size:13px;color:#666;margin:5px 0 12px;line-height:1.5}
-.btn-wa{display:inline-block;background:#25D366;color:#fff;text-decoration:none;padding:11px 18px;border-radius:50px;font-weight:bold;font-size:14px}
-.btn-wa.red{background:#FF0000}
-.btn-wa.orange{background:#FF9900;color:#000}
-.btn-wa.blue{background:#007BFF}
-.footer{background:#000;color:#fff;text-align:center;padding:20px;font-size:13px;line-height:1.8;margin-top:10px}
-.footer b{color:#FF0000}
+body{background:#f2f2f2}
+.header{background:#000;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:relative}
+.logo{font-size:26px;font-weight:900;line-height:1}
+.logo span{color:#ff0000}
+.logo small{font-size:8px;letter-spacing:3px;color:#fff;font-weight:400}
+.menu{font-size:24px;cursor:pointer;padding:5px 10px}
+.dropdown{display:none;position:absolute;right:12px;top:60px;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.3);width:230px;overflow:hidden;z-index:99}
+.dropdown a{display:block;padding:14px 16px;color:#000;text-decoration:none;font-size:14px;font-weight:700;border-bottom:1px solid #eee}
+.dropdown a:last-child{border-bottom:none}
+.dropdown a span{font-size:18px;margin-right:8px}
+.dropdown.show{display:block}
+.hero{background:#000;color:#fff;text-align:center;padding:28px 16px 22px;border-radius:0 0 18px 18px}
+.hero h1{font-size:24px}
+.hero h1 span{color:#ff0000}
+.hero p{font-size:12px;color:#ccc;margin-top:6px;line-height:1.5}
+.card{background:#fff;margin:12px;border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start}
+.card .icon{font-size:36px}
+.card h3{font-size:16px;margin-bottom:4px}
+.card p{font-size:12px;color:#666;line-height:1.5}
+.btn{display:inline-block;margin-top:10px;padding:9px 14px;border-radius:20px;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.btn-red{background:#ff1a1a}
+.btn-orange{background:#ffaa00;color:#000}
+.btn-blue{background:#007bff}
+.footer{background:#000;color:#fff;text-align:center;padding:18px 12px;font-size:12px;line-height:1.7}
+.footer b{color:#ff0000}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo"><span>K</span>amOj <small>KAMORA OJEK</small></div>
-  <button class="hamburger" onclick="document.getElementById('menu').classList.add('open')">☰</button>
-</header>
-
-<!-- MENU GARIS 3 KANAN ATAS -->
-<div class="menu" id="menu">
-  <div class="close" onclick="document.getElementById('menu').classList.remove('open')">✕</div>
-  <h3>☰ Menu KamOj</h3>
-  <a href="https://wa.me/628134595671?text=Halo%20KamOj,%20mau%20pesan%20OJOL%20Kamora">🛵 OJOL - Ojek Online</a>
-  <a href="https://wa.me/628134595671?text=Halo%20KamOj,%20mau%20kirim%20paket%20KURIR">📦 KURIR - Kirim Paket</a>
-  <a href="https://wa.me/628134595671?text=Halo%20KamOj,%20mau%20JASTIP%20belanja%20di%20Timika">🛍️ JASTIP - Titip Belanja</a>
-  <p><small>Semua layanan langsung ke WA:<br><b>0813-4595-671</b></small></p>
+<div class="header">
+  <div class="logo"><span>K</span>amOj<br><small>KAMORA OJEK</small></div>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+  <div class="dropdown" id="menuDrop">
+    <a href="https://wa.me/628134595671?text=Halo%20KamOj,%20saya%20mau%20DAFTAR%20SEBAGAI%20DRIVER.%20Nama%20:%20%0AAlamat%20:%20Kamora%0AKendaraan%20:%20%0ANo%20HP%20:%20"><span>🛵</span> Daftar sebagai Driver</a>
+    <a href="https://wa.me/628134595671?text=Halo%20KamOj"><span>💬</span> Hubungi KamOj</a>
+    <a href="https://wa.me/628134595671?text=Halo%20KamOj,%20mau%20pesan%20Ojol"><span>📍</span> Pesan Ojol</a>
+  </div>
 </div>
 
 <div class="hero">
-  <h1><span>K</span>amOj Kamora</h1>
-  <p>Ojol • Kurir • Jastip<br>Cepat, Aman, Tetangga Sendiri!<br>Kamora - Timika</p>
+  <h1><span>KamOj</span> Kamora</h1>
+  <p>Ojol • Kurir • Jastip<br>Cepat, Aman<br>Kamora - Timika</p>
 </div>
 
-<!-- KARTU 1 OJOL -->
 <div class="card">
   <div class="icon">🛵</div>
   <div>
-    <h2>Ojol</h2>
+    <h3>Ojol</h3>
     <p>Ojek Online Kamora - Timika.<br>Antar jemput cepat, harga mulai 10rb.</p>
-    <a class="btn-wa red" href="https://wa.me/628134595671?text=Halo%20KamOj,%20mau%20pesan%20OJOL%20Kamora">Pesan Ojol via WA →</a>
+    <a class="btn btn-red" href="https://wa.me/628134595671?text=Halo%20KamOj,%20mau%20pesan%20Ojol">Pesan Ojol via WA →</a>
   </div>
 </div>
 
-<!-- KARTU 2 KURIR -->
 <div class="card">
   <div class="icon">📦</div>
   <div>
-    <h2>Kurir</h2>
+    <h3>Kurir</h3>
     <p>Kirim paket, dokumen & barang.<br>Kamora - Timika PP, aman & cepat.</p>
-    <a class="btn-wa orange" href="https://wa.me/628134595671?text=Halo%20KamOj,%20mau%20kirim%20paket%20KURIR">Pesan Kurir via WA →</a>
+    <a class="btn btn-orange" href="https://wa.me/628134595671?text=Halo%20KamOj,%20mau%20kirim%20Kurir">Pesan Kurir via WA →</a>
   </div>
 </div>
 
-<!-- KARTU 3 JASTIP -->
 <div class="card">
   <div class="icon">🛍️</div>
   <div>
-    <h2>Jastip</h2>
+    <h3>Jastip</h3>
     <p>Titip belanja di Timika.<br>Makanan, obat, sparepart, dll.</p>
-    <a class="btn-wa blue" href="https://wa.me/628134595671?text=Halo%20KamOj,%20mau%20JASTIP%20belanja%20di%20Timika">Pesan Jastip via WA →</a>
+    <a class="btn btn-blue" href="https://wa.me/628134595671?text=Halo%20KamOj,%20mau%20pesan%20Jastip">Pesan Jastip via WA →</a>
   </div>
 </div>
 
 <div class="footer">
-  <b>KamOj</b> - BlackHard Technology<br>
-  WA: 0813-4595-671<br>
-  kamoj.blackhard.my.id<br>
+  <b>KamOj</b><br>
+  WA : 0813-4595-671<br>
+  kamojek.blackhard.my.id<br>
   Setiap Hari 06.00 - 22.00 • Siaga Malam via WA
 </div>
 
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js');
-}
+function toggleMenu(){document.getElementById('menuDrop').classList.toggle('show')}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.header')){document.getElementById('menuDrop').classList.remove('show')}
+});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
 </script>
 </body>
 </html>
