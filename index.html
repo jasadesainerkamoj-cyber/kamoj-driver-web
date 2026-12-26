@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KamOj Blackhard</title>
-<!-- MIDTRANS SNAP -->
 <script src="https://app.midtrans.com/snap/snap.js" data-client-key="Mid-client-7YYC_c8Ji08NBQA5"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -41,7 +41,6 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
 </style>
 </head>
 <body>
-
 <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 <div class="sidebar" id="sidebar">
   <button class="close" onclick="toggleMenu()">✕</button>
@@ -53,36 +52,29 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
   <a href="#">📋 Riwayat Pesanan</a><a href="#tentang">ℹ️ Tentang KamOj</a><a href="#tentang">🎯 Visi & Misi</a>
   <a href="#">🆘 Bantuan</a><a href="#" style="color:#ff5252">🚪 Keluar</a>
 </div>
-
 <header>
   <button class="menu-btn" onclick="toggleMenu()">☰</button>
   <div class="logo">Kam<span>Oj</span></div><div style="width:26px"></div>
 </header>
-
 <div class="wallet"><small>Saldo Dompet</small><h2 id="saldo">••••••</h2><p>● Akun Aktif</p>
 <button onclick="lihatSaldo()" style="background:#222;color:#fff;border:1px solid #e60000;padding:6px 12px;border-radius:8px;margin-top:6px">Lihat Saldo</button></div>
-
 <div class="btns">
   <button onclick="bukaDeposit()">Deposit</button>
   <button onclick="bukaWD()">WD Tarik Dana</button>
   <button onclick="bukaBayar()">Pembayaran</button>
 </div>
-
 <div class="card">
   <h3>Pesan Layanan - Klik Untuk Pesan</h3>
   <div class="item" onclick="pesan('Kurir')"><div><b>📦 Kurir</b><br><small style="color:#aaa">Kirim barang Kamora - Timika</small></div><button class="pesan-btn">Pesan</button></div>
   <div class="item" onclick="pesan('Ojol')"><div><b>🏍️ Ojol</b><br><small style="color:#aaa">Ojek Kamora - Timika</small></div><button class="pesan-btn">Pesan</button></div>
   <div class="item" onclick="pesan('Jastip')"><div><b>🛍️ Jastip</b><br><small style="color:#aaa">Titip belanja Timika</small></div><button class="pesan-btn">Pesan</button></div>
 </div>
-
 <div class="card about" id="tentang">
   <h3>Tentang KamOj</h3>
   <p>KamOj adalah platform transportasi dan layanan antar yang lahir untuk melayani masyarakat Kamora dan Timika dengan cepat, aman, dan terpercaya.</p>
   <p><b>Visi:</b><br>Menjadi platform ojol yang andal, aman, dan mensejahterakan mitra driver.</p>
   <p><b>Misi:</b><br>1. Memberikan layanan cepat dan aman<br>2. Mensejahterakan mitra driver<br>3. Membangun ekosistem transportasi lokal yang modern</p>
 </div>
-
-<!-- POPUP PESAN -->
 <div class="popup" id="popupPesan"><div class="popup-box">
   <h3 id="judulPesan">Pesan Kurir</h3>
   <input id="namaPemesan" placeholder="Nama Kamu">
@@ -93,8 +85,6 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
   <button class="big-btn" onclick="kirimPesanan()">Kirim Pesanan →</button>
   <button class="close-btn" onclick="tutupSemua()">Batal</button>
 </div></div>
-
-<!-- POPUP DEPOSIT -->
 <div class="popup" id="popupDeposit"><div class="popup-box">
   <h3>Deposit Saldo - Midtrans</h3>
   <p style="font-size:13px;color:#aaa;margin-bottom:10px">Pilih nominal deposit:</p>
@@ -112,8 +102,6 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
   <button class="big-btn" onclick="prosesDeposit()">Bayar Via Midtrans →</button>
   <button class="close-btn" onclick="tutupSemua()">Batal</button>
 </div></div>
-
-<!-- POPUP WD -->
 <div class="popup" id="popupWD"><div class="popup-box">
   <h3>WD Tarik Dana</h3>
   <input id="nominalWD" type="number" placeholder="Nominal WD ex. 50000">
@@ -122,143 +110,70 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
   <button class="big-btn" onclick="prosesWD()">Ajukan WD →</button>
   <button class="close-btn" onclick="tutupSemua()">Batal</button>
 </div></div>
-
-<!-- POPUP PEMBAYARAN -->
 <div class="popup" id="popupLain"><div class="popup-box">
   <h3 id="judulLain">Pembayaran</h3>
   <input id="inputLain" placeholder="Masukkan kode pembayaran">
   <button class="big-btn" onclick="prosesLain()">Lanjut</button>
   <button class="close-btn" onclick="tutupSemua()">Batal</button>
 </div></div>
-
 <script>
-const GMAIL = 'kamojjasadesainerkamoj@gmail.com';
+const GMAIL = 'jasadesainerkamoj@gmail.com';
 let layananDipilih = 'Kurir';
 let nominalDipilih = 0;
 let saldoLihat = false;
-
-function toggleMenu(){
-  document.getElementById('sidebar').classList.toggle('active');
-  document.getElementById('overlay').classList.toggle('active');
-}
-function toggleMenuOff(){
-  document.getElementById('sidebar').classList.remove('active');
-  document.getElementById('overlay').classList.remove('active');
-}
-function tutupSemua(){
-  document.querySelectorAll('.popup').forEach(p=>p.classList.remove('active'));
-}
-function lihatSaldo(){
-  saldoLihat = !saldoLihat;
-  document.getElementById('saldo').innerText = saldoLihat ? 'Rp 0' : '••••••';
-}
-
-// ===== PESAN KURIR / OJOL / JASTIP -> GMAIL =====
-function pesan(layanan){
-  layananDipilih = layanan;
-  document.getElementById('judulPesan').innerText = 'Pesan ' + layanan;
-  document.getElementById('popupPesan').classList.add('active');
-}
+function toggleMenu(){ document.getElementById('sidebar').classList.toggle('active'); document.getElementById('overlay').classList.toggle('active'); }
+function toggleMenuOff(){ document.getElementById('sidebar').classList.remove('active'); document.getElementById('overlay').classList.remove('active'); }
+function tutupSemua(){ document.querySelectorAll('.popup').forEach(p=>p.classList.remove('active')); }
+function lihatSaldo(){ saldoLihat = !saldoLihat; document.getElementById('saldo').innerText = saldoLihat ? 'Rp 0' : '••••••'; }
+function pesan(layanan){ layananDipilih = layanan; document.getElementById('judulPesan').innerText = 'Pesan ' + layanan; document.getElementById('popupPesan').classList.add('active'); }
 async function kirimPesanan(){
   let nama = document.getElementById('namaPemesan').value;
   let hp = document.getElementById('hpPemesan').value;
   let dari = document.getElementById('dari').value;
   let ke = document.getElementById('ke').value;
-  let catatan = document.getElementById('catatan').value || '...';
+  let catatan = document.getElementById('catatan').value || '-';
   if(!nama || !dari || !ke){ alert('Isi Nama, Dari & Ke dulu bang!'); return; }
   try{
-    await fetch('https://formsubmit.co/ajax/'+GMAIL, {
+    let res = await fetch('https://formsubmit.co/ajax/'+GMAIL, {
       method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ subject:'Pesanan Baru KamOj - '+layananDipilih, Layanan:layananDipilih, Nama:nama, HP:hp, Dari:dari, Ke:ke, Catatan:catatan, _template:'table', _captcha:'false' })
     });
+    if(!res.ok) throw new Error('Gagal');
     tutupSemua();
-    alert('Pesanan '+layananDipilih+' berhasil dikirim!\nAdmin KamOj akan hubungi kamu. Cek Gmail admin ya!');
-  }catch(e){ alert('Gagal kirim, coba lagi bang!'); }
+    alert('Pesanan berhasil dikirim ke Gmail Admin!');
+  }catch(e){ alert('Gagal kirim ke Gmail. Cek inbox jasadesainerkamoj@gmail.com, klik Activate dari FormSubmit dulu bang!'); }
 }
-
-// ===== DEPOSIT + MIDTRANS =====
-function bukaDeposit(){
-  toggleMenuOff();
-  document.getElementById('popupDeposit').classList.add('active');
-}
-function pilihNominal(btn,val){
-  document.querySelectorAll('.nominal button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active'); nominalDipilih = val;
-}
+function bukaDeposit(){ toggleMenuOff(); document.getElementById('popupDeposit').classList.add('active'); }
+function pilihNominal(btn,val){ document.querySelectorAll('.nominal button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); nominalDipilih = val; }
 async function prosesDeposit(){
   if(nominalDipilih==0){ alert('Pilih nominal dulu bang!'); return; }
   let metode = document.getElementById('metode').value;
   let nama = document.getElementById('namaDeposit').value || '-';
   let hp = document.getElementById('hpDeposit').value || '-';
   let orderId = 'KAMOJ-' + Date.now();
-
-  // 1. Kirim pengajuan ke Gmail
-  try{
-    await fetch('https://formsubmit.co/ajax/'+GMAIL, {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ subject:'PENGAJUAN DEPOSIT KamOj - Rp '+nominalDipilih, Order_ID:orderId, Nama:nama, HP:hp, Nominal:nominalDipilih, Metode:metode, Status:'Menunggu Bayar Midtrans', _template:'table', _captcha:'false' })
-    });
-  }catch(e){}
-
+  try{ await fetch('https://formsubmit.co/ajax/'+GMAIL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ subject:'PENGAJUAN DEPOSIT KamOj - Rp '+nominalDipilih, Order_ID:orderId, Nama:nama, HP:hp, Nominal:nominalDipilih, Metode:metode, Status:'Menunggu Bayar Midtrans', _template:'table', _captcha:'false' }) }); }catch(e){}
   tutupSemua();
-
-  // 2. Buka Midtrans Snap - butuh token dari server
   try{
-    let res = await fetch('/api/create-transaction', {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ order_id: orderId, amount: nominalDipilih, nama: nama, hp: hp })
-    });
-    let data = await res.json();
-    if(!data.token) throw new Error('No token');
-
+    let res = await fetch('/api/create-transaction', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ order_id: orderId, amount: nominalDipilih, nama: nama, hp: hp }) });
+    let data = await res.json(); if(!data.token) throw new Error('No token');
     window.snap.pay(data.token, {
-      onSuccess: async function(result){
-        alert('Pembayaran BERHASIL! Saldo akan masuk.');
-        await fetch('https://formsubmit.co/ajax/'+GMAIL, {
-          method:'POST', headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({ subject:'DEPOSIT BERHASIL - '+orderId, Order_ID:orderId, Nominal:nominalDipilih, Status:'LUNAS - Tambahkan Saldo Manual', _template:'table', _captcha:'false' })
-        });
-      },
+      onSuccess: async function(result){ alert('Pembayaran BERHASIL! Saldo akan masuk.'); await fetch('https://formsubmit.co/ajax/'+GMAIL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ subject:'DEPOSIT BERHASIL - '+orderId, Order_ID:orderId, Nominal:nominalDipilih, Status:'LUNAS - Tambahkan Saldo Manual', _template:'table', _captcha:'false' }) }); },
       onPending: function(){ alert('Menunggu pembayaran... Cek Gmail admin untuk status.'); },
       onError: function(){ alert('Pembayaran gagal, coba lagi bang!'); },
       onClose: function(){ alert('Kamu menutup pembayaran, belum dibayar.'); }
     });
-  }catch(e){
-    alert('Deposit dicatat ke Gmail Admin (Order: '+orderId+').\nServer Token Midtrans belum jalan - aktifkan /api/create-transaction di Vercel dulu bang, baru popup Midtrans muncul.');
-  }
+  }catch(e){ alert('Deposit dicatat ke Gmail Admin (Order: '+orderId+').\nServer Token Midtrans belum jalan - aktifkan /api/create-transaction di Vercel dulu bang, baru popup Midtrans muncul.'); }
 }
-
-// ===== WD -> GMAIL =====
-function bukaWD(){
-  toggleMenuOff();
-  document.getElementById('popupWD').classList.add('active');
-}
+function bukaWD(){ toggleMenuOff(); document.getElementById('popupWD').classList.add('active'); }
 async function prosesWD(){
   let nominalWD = document.getElementById('nominalWD').value;
   let nomorDana = document.getElementById('nomorDana').value;
   let namaWD = document.getElementById('namaWD').value;
   if(!nominalWD || !nomorDana){ alert('Isi nominal & nomor DANA dulu bang!'); return; }
-  try{
-    await fetch('https://formsubmit.co/ajax/'+GMAIL, {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ subject:'PENGAJUAN WD KamOj - Rp '+nominalWD, Jenis:'WD Tarik Dana', Nominal:nominalWD, Nomor_DANA:nomorDana, Nama:namaWD, Status:'Menunggu Persetujuan Admin', _template:'table', _captcha:'false' })
-    });
-    tutupSemua();
-    alert('Pengajuan WD Rp '+nominalWD+' ke '+nomorDana+' berhasil!\nAdmin akan cek & transfer.');
-  }catch(e){ alert('Gagal kirim WD, coba lagi!'); }
+  try{ await fetch('https://formsubmit.co/ajax/'+GMAIL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ subject:'PENGAJUAN WD KamOj - Rp '+nominalWD, Jenis:'WD Tarik Dana', Nominal:nominalWD, Nomor_DANA:nomorDana, Nama:namaWD, Status:'Menunggu Persetujuan Admin', _template:'table', _captcha:'false' }) }); tutupSemua(); alert('Pengajuan WD Rp '+nominalWD+' ke '+nomorDana+' berhasil!\nAdmin akan cek & transfer.'); }catch(e){ alert('Gagal kirim WD, coba lagi!'); }
 }
-
-// ===== PEMBAYARAN =====
-function bukaBayar(){
-  toggleMenuOff();
-  document.getElementById('judulLain').innerText='Pembayaran';
-  document.getElementById('popupLain').classList.add('active');
-}
-function prosesLain(){
-  let v = document.getElementById('inputLain').value;
-  if(!v){ alert('Isi dulu bang!'); return; }
-  tutupSemua(); alert('Berhasil! Data: '+v);
-}
+function bukaBayar(){ toggleMenuOff(); document.getElementById('judulLain').innerText='Pembayaran'; document.getElementById('popupLain').classList.add('active'); }
+function prosesLain(){ let v = document.getElementById('inputLain').value; if(!v){ alert('Isi dulu bang!'); return; } tutupSemua(); alert('Berhasil! Data: '+v); }
 </script>
 </body>
 </html>
