@@ -1,17 +1,22 @@
-const CACHE = "kamoj-v1";
-const FILES = ["/", "/driver.html", "/index.html", "/manifest.json"];
+const CACHE = "kamoj-v2";
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(()=> self.skipWaiting()));
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", (e) => {
-  e.waitUntil(self.clients.claim());
+  e.waitUntil(
+    caches.keys().then(keys => Promise.all(keys.map(k => {
+      if (k !== CACHE) return caches.delete(k);
+    })).then(() => self.clients.claim())
+  );
 });
 
+// Utamain INTERNET dulu, kalau offline baru ambil cache
+// Biar gak ERR_FAILED lagi
 self.addEventListener("fetch", (e) => {
   e.respondWith(
-    caches.match(e.request).then(cached => cached || fetch(e.request).catch(()=> caches.match("/driver.html")))
+    fetch(e.request).catch(() => caches.match(e.request))
   );
 });
 
