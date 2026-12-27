@@ -1,34 +1,58 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KamOj - Ojek Kamora</title><script src="https://cdn.tailwindcss.com"></script><link rel="manifest" href="/manifest.json"></head>
-<body class="bg-zinc-950 text-white min-h-screen">
-<div class="max-w-md mx-auto p-4">
-<div class="text-center py-6"><h1 class="text-4xl font-black text-red-500">KamOj</h1><p class="text-zinc-400">Ojek Online Kamora - Papua</p></div>
-<div class="bg-zinc-900 p-4 rounded-2xl">
-<input id="dari" placeholder="Dari: ex Pasar Kamora" class="w-full p-3 rounded-xl bg-zinc-800 outline-none mb-2">
-<input id="ke" placeholder="Ke: ex SP5 / RSUD" class="w-full p-3 rounded-xl bg-zinc-800 outline-none mb-2">
-<input id="nohp" type="tel" placeholder="Nomor HP / WA kamu ex: 0812..." class="w-full p-3 rounded-xl bg-zinc-800 outline-none mb-3">
-<div class="grid grid-cols-2 gap-2 mb-3">
-<button onclick="setL('Motor',this)" class="layanan bg-red-600 p-3 rounded-xl font-bold">🛵 Motor Rp 10rb</button>
-<button onclick="setL('Mobil',this)" class="layanan bg-zinc-800 p-3 rounded-xl font-bold">🚗 Mobil Rp 25rb</button>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KamOj</title><script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><style>#map{height:260px}</style></head>
+<body class="bg-zinc-950 text-white">
+<div class="max-w-md mx-auto pb-20 relative">
+<!-- HEADER + GARIS 3 -->
+<div class="p-4 flex justify-between items-center sticky top-0 bg-zinc-950 z-20"><b class="text-3xl text-red-500">KamOj</b><button onclick="toggleMenu()" class="text-3xl leading-none px-2">☰</button></div>
+<!-- MENU SAMPING KANAN -->
+<div id="menu" class="hidden fixed top-0 right-0 h-full w-64 bg-zinc-900 z-30 p-4 shadow-2xl">
+<div class="flex justify-between items-center mb-4"><b class="text-xl text-red-500">Menu</b><button onclick="toggleMenu()" class="text-2xl">✕</button></div>
+<button onclick="show('home');toggleMenu()" class="block w-full text-left p-3 bg-zinc-800 rounded-xl mb-2">🏠 Beranda / Pesan</button>
+<button onclick="show('tentang');toggleMenu()" class="block w-full text-left p-3 bg-zinc-800 rounded-xl mb-2">ℹ️ Tentang KamOj</button>
+<button onclick="show('visi');toggleMenu()" class="block w-full text-left p-3 bg-zinc-800 rounded-xl mb-2">🎯 Visi & Misi</button>
+<button onclick="show('layanan');toggleMenu()" class="block w-full text-left p-3 bg-zinc-800 rounded-xl mb-2">🛵 Layanan & Harga</button>
+<div class="mt-4 text-xs text-zinc-400">KamOj - Kamora, Papua<br>WA Admin: 0812-xxxx-xxxx</div>
 </div>
-<button onclick="pesan()" class="w-full bg-red-600 p-4 rounded-xl font-black text-lg">PESAN SEKARANG</button>
-<p id="status" class="text-center mt-3 text-yellow-400 text-sm"></p>
+<!-- HOME -->
+<div id="home">
+<div id="map" class="rounded-xl mx-4"></div>
+<div class="p-4">
+<input id="dari" value="Pasar Kamora" class="w-full p-3 rounded-xl bg-zinc-800 outline-none mb-2">
+<input id="ke" placeholder="Mau ke mana? ex: SP5 / RSUD" class="w-full p-3 rounded-xl bg-zinc-800 outline-none mb-2">
+<input id="nohp" type="tel" placeholder="Nomor HP / WA" class="w-full p-3 rounded-xl bg-zinc-800 outline-none mb-2">
+<div class="grid grid-cols-2 gap-2 mb-2">
+<button onclick="setL('Motor',10000,this)" class="layanan bg-red-600 p-3 rounded-xl font-bold">🛵 Motor Rp 10rb</button>
+<button onclick="setL('Mobil',25000,this)" class="layanan bg-zinc-800 p-3 rounded-xl font-bold">🚗 Mobil Rp 25rb</button>
 </div>
-<p class="text-center text-zinc-500 text-xs mt-4">Driver akan telpon / WA nomor di atas untuk jemput.</p>
+<div class="flex justify-between bg-zinc-900 p-3 rounded-xl mb-2"><span>Harga</span><b id="harga" class="text-red-400">Rp 10.000</b></div>
+<button onclick="pesan()" class="w-full bg-red-600 p-4 rounded-xl font-black text-lg">PESAN KamOj</button>
+<p id="status" class="text-center mt-2 text-yellow-400 text-sm"></p>
+</div></div>
+<!-- TENTANG -->
+<div id="tentang" class="hidden p-4"><h2 class="text-2xl font-black text-red-500 mb-2">Tentang KamOj</h2><p class="text-zinc-300 leading-relaxed">KamOj adalah ojek online asli Kamora, Papua. Dibuat anak Kamora untuk warga Kamora. Pesan motor & mobil cepat, harga jelas di awal, driver orang lokal yang kenal jalan Kamora, SP1 sampai SP12, Pasar, RSUD, sampai Pelabuhan.</p><div class="bg-zinc-900 p-3 rounded-xl mt-3"><b>Kontak</b><br>WA Admin: 0812-xxxx-xxxx<br>Alamat: Pasar Kamora, Timika</div></div>
+<!-- VISI -->
+<div id="visi" class="hidden p-4"><h2 class="text-2xl font-black text-red-500 mb-2">Visi & Misi</h2><div class="bg-zinc-900 p-4 rounded-xl mb-2"><b class="text-yellow-400">VISI</b><p>Menjadi transportasi online nomor 1 di Kamora yang cepat, aman, dan harga jujur.</p></div><div class="bg-zinc-900 p-4 rounded-xl"><b class="text-yellow-400">MISI</b><p>1. Driver lokal dapat penghasilan layak<br>2. Penumpang aman & tepat waktu<br>3. Harga transparan<br>4. Buka kerja untuk anak muda Kamora</p></div></div>
+<!-- LAYANAN -->
+<div id="layanan" class="hidden p-4"><h2 class="text-2xl font-black text-red-500 mb-2">Layanan</h2><div class="space-y-2"><div class="bg-zinc-900 p-4 rounded-xl">🛵 <b>Motor</b> - Rp 10.000</div><div class="bg-zinc-900 p-4 rounded-xl">🚗 <b>Mobil</b> - Rp 25.000</div><div class="bg-zinc-900 p-4 rounded-xl">📦 <b>Kurir</b> - Rp 10.000</div><div class="bg-zinc-900 p-4 rounded-xl">🛒 <b>Belanja</b> - Titip belanja pasar</div></div></div>
 </div>
 <script>
-let layanan='Motor';
-function setL(v,el){layanan=v;document.querySelectorAll('.layanan').forEach(b=>b.className='layanan bg-zinc-800 p-3 rounded-xl font-bold');el.className='layanan bg-red-600 p-3 rounded-xl font-bold';}
+function toggleMenu(){document.getElementById('menu').classList.toggle('hidden');}
+function show(id){['home','tentang','visi','layanan'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+let layanan='Motor',harga=10000;
+let map=L.map('map').setView([-4.2,136.8],14);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+let marker=L.marker([-4.2,136.8],{draggable:true}).addTo(map);
+function setL(v,h,el){layanan=v;harga=h;document.getElementById('harga').innerText='Rp '+h.toLocaleString('id-ID');document.querySelectorAll('.layanan').forEach(b=>b.classList.replace('bg-red-600','bg-zinc-800'));el.classList.replace('bg-zinc-800','bg-red-600');}
 async function pesan(){
-const dari=document.getElementById('dari').value||'Kamora';
+const dari=document.getElementById('dari').value||'Titik di Peta';
 const ke=document.getElementById('ke').value||'Tujuan';
 const nohp=document.getElementById('nohp').value||'-';
-if(nohp=='-'){alert('Isi Nomor HP dulu bang!');return;}
+if(nohp=='-'){alert('Isi Nomor HP dulu!');return;}
+const pos=marker.getLatLng();
 document.getElementById('status').innerText='Mencari driver...';
-const data={dari,ke,layanan,nohp};
+const data={dari,ke,layanan,nohp,harga,lat:pos.lat,lng:pos.lng,map:'https://www.google.com/maps?q='+pos.lat+','+pos.lng};
 try{await fetch('https://kamoj-backend.jasadesainerkamoj.workers.dev/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});}catch(e){}
-try{await fetch('https://kamoj-push.jasadesainerkamoj.workers.dev/send-push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:'KamOj - Orderan Baru!',message:'Dari '+dari+' ke '+ke+' | '+layanan+' | HP: '+nohp})});}catch(e){}
-document.getElementById('status').innerText='✅ Order terkirim! Driver akan hubungi '+nohp+' - Tunggu di '+dari;
+try{await fetch('https://kamoj-push.jasadesainerkamoj.workers.dev/send-push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:'KamOj - Orderan Baru!',message:'Dari '+dari+' ke '+ke+' | '+layanan+' Rp '+harga+' | HP: '+nohp+' | Map: '+data.map})});}catch(e){}
+document.getElementById('status').innerText='✅ Terkirim! Driver akan hubungi '+nohp;
 }
-if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script></body></html>
