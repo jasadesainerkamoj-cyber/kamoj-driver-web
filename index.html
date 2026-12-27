@@ -69,6 +69,6 @@ async function pesan(){
   var data={nama:document.getElementById('nama').value,hp:document.getElementById('hp').value,dari:document.getElementById('dari').value,ke:document.getElementById('ke').value,layanan:layanan};
   if(!data.nama||!data.dari||!data.ke){alert('Isi Nama, Dari, Ke dulu');return;}
   document.getElementById('status').innerText='Mengirim ke Backend...';
-  try{const res=await fetch('https://kamoj-driver-web.jasadesainerkamoj.workers.dev/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const h=await res.json();document.getElementById('status').innerText='BERHASIL! Order ID: '+h.order.id+' - Sudah masuk Backend.';}catch(e){document.getElementById('status').innerText='Gagal ke Backend, cek Worker.js.';}
+  try{const res=await fetch('https://kamoj-backend.jasadesainerkamoj.workers.dev/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const h=await res.json();document.getElementById('status').innerText='BERHASIL! Order ID: '+h.order.id+' - Sudah masuk Backend.';}catch(e){document.getElementById('status').innerText='Gagal ke Backend, cek Worker.js.';}
 }
 </script></body></html>
