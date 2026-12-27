@@ -1,63 +1,32 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KamOj Driver</title>
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#FFD700">
-<style>
-body{margin:0;font-family:Arial;background:#111;color:white;text-align:center;padding:20px}
-h1{color:#FFD700;margin:10px 0}
-.card{background:#222;border-radius:15px;padding:20px;margin-top:20px}
-button{width:100%;padding:18px;border:none;border-radius:12px;font-size:20px;font-weight:bold;cursor:pointer}
-#btnGo{background:#FFD700;color:black}
-#btnGo.off{background:#555;color:white}
-#status{font-size:18px;margin:15px 0}
-#order{background:#FFD700;color:black;border-radius:12px;padding:15px;display:none;margin-top:20px}
-</style>
-</head>
-<body>
-<h1>🛵 KamOj Driver</h1>
-<p>Timika - Kamora</p>
-
-<div class="card">
-<div id="status">🔴 OFFLINE</div>
-<button id="btnGo" onclick="toggleGo()">GO ONLINE</button>
-<p id="info">Klik GO ONLINE untuk terima order</p>
-</div>
-
-<div id="order">
-<h2>🔔 ORDER BARU!</h2>
-<p id="orderText">Dari Pasar ke Kamora - Rp 15.000</p>
-<button onclick="terima()" style="background:black;color:#FFD700">TERIMA ORDER</button>
-</div>
-
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KamOj Driver</title><script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
-let online = false;
-function toggleGo(){
-  online = !online;
-  document.getElementById('status').innerText = online ? '🟢 ONLINE - Menunggu Order...' : '🔴 OFFLINE';
-  document.getElementById('btnGo').innerText = online ? 'GO OFFLINE' : 'GO ONLINE';
-  document.getElementById('btnGo').classList.toggle('off', !online);
-  document.getElementById('info').innerText = online ? 'Kamu ONLINE, siap narik!' : 'Klik GO ONLINE untuk terima order';
-  if(online){
-    // Tes bunyi
-    setTimeout(()=>{ document.getElementById('order').style.display='block'; }, 3000);
-  } else {
-    document.getElementById('order').style.display='none';
-  }
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async function(OneSignal) {
+  await OneSignal.init({ appId: "951ce557-3eed-4e4a-861a-fdf30831d89e" });
+});
+</script></head>
+<body class="bg-zinc-950 text-white"><div class="max-w-md mx-auto p-4">
+<h1 class="text-3xl font-black text-red-500">KamOj Driver</h1>
+<p class="text-zinc-400 text-sm">Buka halaman ini di HP driver, jangan ditutup.</p>
+<button onclick="aktifkan()" class="w-full bg-red-600 p-4 rounded-xl font-bold mt-4">AKTIFKAN NOTIFIKASI DRIVER</button>
+<p id="st" class="text-center text-yellow-400 mt-2"></p>
+<div id="orders" class="mt-4 space-y-2"></div>
+</div>
+<script>
+async function aktifkan(){
+  const OneSignal = window.OneSignal;
+  await OneSignal.Slidedown.promptPush();
+  const id = await OneSignal.User.PushSubscription.id;
+  document.getElementById('st').innerText = id ? '✅ Driver AKTIF! ID: '+id.slice(0,8)+'... Siap terima order.' : 'Belum diizinkan, pencet gembok atas -> Izinkan';
 }
-function terima(){
-  alert('Order diterima! Jemput penumpang!');
-  document.getElementById('order').style.display='none';
+async function load(){
+  try{
+    const r = await fetch('https://kamoj-backend.jasadesainerkamoj.workers.dev/api/order');
+    const d = await r.json();
+    const list = Array.isArray(d)?d:[d];
+    document.getElementById('orders').innerHTML = list.slice(-5).reverse().map(o=>`<div class="bg-zinc-900 p-3 rounded-xl"><b>${o.dari||''} → ${o.ke||''}</b><br>${o.layanan||''} | HP: ${o.nohp||'-'}<br><a href="${o.map||'#'}" target="_blank" class="text-blue-400">📍 Maps Jemput</a> | <a href="tel:${o.nohp||''}" class="text-green-400">📞 Telpon</a></div>`).join('');
+  }catch(e){}
 }
-
-// PWA - Daftarin SW simpel
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js');
-}
-</script>
-</body>
-</html>
+setInterval(load,5000); load();
+</script></body></html>
