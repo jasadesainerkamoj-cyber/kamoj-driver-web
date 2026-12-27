@@ -7,7 +7,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#000;color:#fff;font-family:sans-serif}
 .header{background:#000;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #E30613;position:sticky;top:0;z-index:10}
-.logo{font-size:26px;font-weight:900;letter-spacing:1px}.logo span{color:#E30613}
+.logo{font-size:26px;font-weight:900}.logo span{color:#E30613}
 .menu-btn{font-size:26px;color:#E30613;background:none;border:none}
 .saldo{background:#111;margin:12px;padding:14px;border:1px solid #E30613;border-radius:12px}
 .saldo b{font-size:20px;color:#E30613}
@@ -19,65 +19,51 @@ body{margin:0;background:#000;color:#fff;font-family:sans-serif}
 .grid .card{margin:0;text-align:center}
 input{width:100%;padding:12px;margin:6px 0;background:#000;color:#fff;border:1px solid #E30613;border-radius:8px}
 button.btn{width:100%;padding:13px;background:#E30613;color:#000;border:none;border-radius:8px;font-weight:900;font-size:16px}
-#map{height:260px;border-radius:12px;margin-top:10px;background:#111}
-#menu{position:fixed;top:0;right:-260px;width:250px;height:100%;background:#111;border-left:3px solid #E30613;padding:20px;transition:.3s;z-index:99}
+#map{height:260px;border-radius:12px;margin-top:10px}
+#menu{position:fixed;top:0;right:-100%;width:85%;max-width:320px;height:100%;background:#000;border-left:3px solid #E30613;padding:20px;transition:.3s;z-index:99;overflow-y:auto}
 #menu.open{right:0}
-#menu h3{color:#E30613}
+#menu h3{color:#E30613;cursor:pointer}
 #menu p{font-size:14px;line-height:1.5;color:#ddd}
+.btn-gmail{display:block;text-align:center;background:#E30613;color:#000;padding:11px;border-radius:8px;font-weight:900;text-decoration:none;margin-top:8px}
 </style></head>
 <body>
-
-<div class="header">
-<div class="logo">K<span>amOj</span></div>
-<button class="menu-btn" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
-</div>
+<div class="header"><div class="logo">K<span>amOj</span></div><button class="menu-btn" onclick="document.getElementById('menu').classList.toggle('open')">☰</button></div>
 
 <div id="menu">
 <button onclick="document.getElementById('menu').classList.remove('open')" style="background:#E30613;border:none;padding:8px 12px;border-radius:6px;font-weight:bold">X Tutup</button>
-<h3>Tentang KamOj</h3><p>KamOj didirikan oleh <b>Ronald Maturan</b>. KamOj dibuat untuk bantu warga pesan ojek, kirim paket, dan titip beli barang dengan cepat, aman, dan harga jujur.</p>
-<h3>Visi Misi</h3><p>Visi: Jadi ojek kebanggaan warga, cepat, aman, harga jujur.<br>Misi: Bantu driver lokal dapat order, bantu warga pergi kemana aja tanpa ribet.</p>
-<h3>Cara Pesan</h3><p>Pilih Ojol / Kurir / Jastip -&gt; Isi Dari &amp; Ke -&gt; Klik Pesan -&gt; Tunggu driver terima.</p>
-<h3>Jadi Driver</h3><p>Mau daftar jadi driver KamOj? Chat Admin.</p>
-<h3>Hubungi Admin</h3><p>Buat komplain / tanya order.</p>
+<h3 onclick="buka('t1')">▶ Tentang KamOj</h3><div id="t1" style="display:none"><p>KamOj didirikan oleh <b>Ronald Maturan</b>. KamOj dibuat untuk bantu warga pesan ojek, kirim paket, dan titip beli barang dengan cepat, aman, dan harga jujur.</p></div>
+<h3 onclick="buka('t2')">▶ Visi Misi</h3><div id="t2" style="display:none"><p>Visi: Jadi ojek kebanggaan warga, cepat, aman, harga jujur.<br>Misi: Bantu driver lokal dapat order, bantu warga pergi kemana aja tanpa ribet.</p></div>
+<h3 onclick="buka('t3')">▶ Cara Pesan</h3><div id="t3" style="display:none"><p>Pilih Ojol / Kurir / Jastip -> Isi Dari & Ke -> Klik Pesan -> Tunggu driver terima.</p></div>
+<h3 onclick="buka('t4')">▶ Jadi Driver</h3><div id="t4" style="display:none"><p>Mau daftar jadi driver KamOj? Klik di bawah, langsung ke Gmail.</p><a class="btn-gmail" href="mailto:jasadesainerkamoj@gmail.com?subject=Daftar%20Driver%20KamOj&body=Halo,%20saya%20mau%20daftar%20jadi%20driver%20KamOj.%20Nama:%20%0ANo%20HP:%20%0AMotor:%20">DAFTAR VIA GMAIL</a></div>
+<h3 onclick="buka('t5')">▶ Hubungi Admin</h3><div id="t5" style="display:none"><p>Buat komplain / tanya order, klik di bawah.</p><a class="btn-gmail" href="mailto:jasadesainerkamoj@gmail.com?subject=Tanya%20KamOj&body=Halo%20Admin,%20saya%20mau%20tanya:">HUBUNGI ADMIN VIA GMAIL</a></div>
 </div>
 
 <div class="saldo">Saldo Dompet<br><b>Rp 0</b></div>
-
-<div class="card ojol" onclick="pilih('Ojol')">
-<h2>🛵 OJOL</h2><p>Antar Jemput Penumpang</p><p><b>Klik untuk Pesan Ojol →</b></p>
-</div>
-
-<div class="grid">
-<div class="card" onclick="pilih('Kurir')"><h3>📦 Kurir</h3><p>Kirim Paket Cepat</p></div>
-<div class="card" onclick="pilih('Jastip')"><h3>🛍️ Jastip</h3><p>Titip Beli Barang</p></div>
-</div>
+<div class="card ojol" onclick="pilih('Ojol')"><h2>🛵 OJOL</h2><p>Antar Jemput Penumpang</p><p><b>Klik untuk Pesan Ojol →</b></p></div>
+<div class="grid"><div class="card" onclick="pilih('Kurir')"><h3>📦 Kurir</h3><p>Kirim Paket Cepat</p></div><div class="card" onclick="pilih('Jastip')"><h3>🛍️ Jastip</h3><p>Titip Beli Barang</p></div></div>
 
 <div class="card">
-<h3 id="judul">Pesan <span id="layanan">Ojol</span></h3>
-<input id="nama" placeholder="Nama - contoh: Ronald Maturan">
+<h3>Pesan <span id="layanan">Ojol</span></h3>
+<input id="nama" placeholder="Nama">
 <input id="hp" placeholder="No HP">
 <input id="dari" placeholder="Dari">
 <input id="ke" placeholder="Ke">
 <button class="btn" onclick="pesan()">PESAN SEKARANG</button>
-<div id="map"></div>
-<p id="status"></p>
+<div id="map"></div><p id="status"></p>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-let layanan = 'Ojol';
-function pilih(l){ layanan=l; document.getElementById('layanan').innerText=l; document.getElementById('judul').scrollIntoView({behavior:'smooth'}); }
-var map = L.map('map').setView([-4.5,136.8],13);
+let layanan='Ojol';
+function pilih(l){layanan=l;document.getElementById('layanan').innerText=l;}
+function buka(id){var el=document.getElementById(id);el.style.display=(el.style.display==='none'?'block':'none');}
+var map=L.map('map').setView([-4.5,136.8],13);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(p=>{ map.setView([p.coords.latitude,p.coords.longitude],15); L.marker([p.coords.latitude,p.coords.longitude]).addTo(map).bindPopup("Lokasi Kamu").openPopup(); }); }
+if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{map.setView([p.coords.latitude,p.coords.longitude],15);L.marker([p.coords.latitude,p.coords.longitude]).addTo(map).bindPopup("Lokasi Kamu").openPopup();});}
 async function pesan(){
-  var data={nama:document.getElementById('nama').value, hp:document.getElementById('hp').value, dari:document.getElementById('dari').value, ke:document.getElementById('ke').value, layanan:layanan};
-  if(!data.nama||!data.dari||!data.ke){ alert('Isi Nama, Dari, Ke dulu'); return; }
+  var data={nama:document.getElementById('nama').value,hp:document.getElementById('hp').value,dari:document.getElementById('dari').value,ke:document.getElementById('ke').value,layanan:layanan};
+  if(!data.nama||!data.dari||!data.ke){alert('Isi Nama, Dari, Ke dulu');return;}
   document.getElementById('status').innerText='Mengirim ke Backend...';
-  try{
-    const res = await fetch('https://kamoj-driver-web.jasadesainerkamoj.workers.dev/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-    const h = await res.json();
-    document.getElementById('status').innerText='BERHASIL! Order ID: '+h.order.id+' - Sudah masuk Backend, tunggu driver terima.';
-  }catch(e){ document.getElementById('status').innerText='Gagal ke Backend, cek Worker.js di Cloudflare.'; }
+  try{const res=await fetch('https://kamoj-driver-web.jasadesainerkamoj.workers.dev/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const h=await res.json();document.getElementById('status').innerText='BERHASIL! Order ID: '+h.order.id+' - Sudah masuk Backend.';}catch(e){document.getElementById('status').innerText='Gagal ke Backend, cek Worker.js.';}
 }
 </script></body></html>
