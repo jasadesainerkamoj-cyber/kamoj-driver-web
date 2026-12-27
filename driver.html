@@ -1,97 +1,64 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KamOj - Driver</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#FFD700">
 <style>
 body{font-family:Arial,sans-serif;background:#111;color:#fff;padding:15px;margin:0}
 h1{color:#FFD700;text-align:center}
-#status{text-align:center;background:#222;padding:10px;border-radius:10px;margin-bottom:15px}
+.box{background:#222;padding:15px;border-radius:12px;margin-bottom:12px}
+input{width:100%;padding:12px;border-radius:10px;border:none;margin-bottom:10px;font-size:16px;box-sizing:border-box}
+#status{text-align:center;background:#222;padding:10px;border-radius:10px;margin-bottom:12px}
 .order{background:#222;border:2px solid #FFD700;border-radius:12px;padding:15px;margin-bottom:12px}
 .order.baru{border-color:#00FF00;animation:kedip 0.8s infinite}
 @keyframes kedip{50%{background:#2a4a2a}}
-button{background:#FFD700;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;font-size:16px;width:100%;cursor:pointer}
-button:disabled{background:#555;color:#999}
-#bunyiBtn{background:#00C853;color:#fff;margin-bottom:15px}
+button{border:none;padding:12px 20px;border-radius:10px;font-weight:bold;font-size:16px;width:100%;cursor:pointer;margin-bottom:8px}
+.btnKuning{background:#FFD700}
+.btnHijau{background:#00C853;color:#fff}
+.btnMerah{background:#FF1744;color:#fff}
+.btnAbu{background:#555;color:#fff}
 small{color:#aaa}
 </style>
 </head>
 <body>
 <h1>🛵 KamOj DRIVER</h1>
+<div class="box">
+<b>Profil Driver</b><br><br>
+<input id="namaDriver" placeholder="Nama Driver (cth: Fadil)">
+<input id="platDriver" placeholder="Plat Motor (cth: PA 1234 AB)">
+<input id="lokasiDriver" placeholder="Standby dimana? (Pasar / Kamora / Timika)">
+<button class="btnKuning" onclick="simpanProfil()">💾 SIMPAN PROFIL</button>
+</div>
+<div class="box" style="text-align:center">
+<div id="statusOnline" style="font-size:18px;margin-bottom:10px">🔴 OFFLINE</div>
+<button class="btnHijau" onclick="goOnline()">🟢 GO ONLINE - Siap Narik</button>
+<button class="btnMerah" onclick="goOffline()">🔴 OFFLINE - Istirahat</button>
+<button id="bunyiBtn" class="btnKuning" onclick="aktifkanBunyi()">🔔 KLIK BIAR BUNYI AKTIF</button>
+</div>
 <div id="status">⏳ Menunggu order...</div>
-<button id="bunyiBtn" onclick="aktifkanBunyi()">🔔 KLIK DISINI DULU BIAR BUNYI AKTIF</button>
 <div id="list"></div>
 <audio id="beep" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio>
-
 <script>
 const API = "https://kamoj-backend.jasadesainerkamoj.workers.dev";
-let bunyiAktif = false;
-let orderTerakhir = "";
-let orderSudahDibunyikan = new Set();
-
-function aktifkanBunyi(){
-  bunyiAktif = true;
-  document.getElementById('bunyiBtn').innerText = "✅ BUNYI AKTIF - Siap Terima Order";
-  document.getElementById('bunyiBtn').disabled = true;
-  // Tes bunyi 1x
-  document.getElementById('beep').play().catch(()=>{});
-  alert("Bunyi aktif! Jangan tutup halaman ini, biarin kebuka terus!");
-}
-
-async function cekOrder(){
-  try{
-    const res = await fetch(API + "/api/orders");
-    const data = await res.json();
-    const orders = data.orders || [];
-    const menunggu = orders.filter(o => o.status === "cari_driver");
-
-    document.getElementById('status').innerHTML = menunggu.length > 0 
-      ? `🔥 ADA ${menunggu.length} ORDER BARU!` 
-      : `⏳ Menunggu order... (${new Date().toLocaleTimeString()})`;
-
-    // Bunyi kalau ada order baru
-    menunggu.forEach(o => {
-      if(!orderSudahDibunyikan.has(o.id)){
-        orderSudahDibunyikan.add(o.id);
-        if(bunyiAktif){
-          document.getElementById('beep').play().catch(()=>{});
-          // Bunyi 3x
-          setTimeout(()=>document.getElementById('beep').play().catch(()=>{}), 600);
-          setTimeout(()=>document.getElementById('beep').play().catch(()=>{}), 1200);
-          if(navigator.vibrate) navigator.vibrate([500,200,500]);
-        }
-      }
-    });
-
-    document.getElementById('list').innerHTML = orders.slice().reverse().map(o => `
-      <div class="order ${o.status==='cari_driver'?'baru':''}">
-        <b>${o.nama || 'Customer'}</b> - ${o.telp || ''}<br>
-        📍 Dari: ${o.dari || '-'}<br>
-        🎯 Ke: ${o.ke || '-'}<br>
-        🛵 ${o.layanan || ''} - <b>Rp ${(o.harga||0).toLocaleString('id-ID')}</b><br>
-        <small>${o.createdAt ? new Date(o.createdAt).toLocaleString('id-ID') : ''} | Status: ${o.status}</small><br><br>
-        ${o.status==='cari_driver' ? `<button onclick="terima('${o.id}')">✅ TERIMA ORDER INI</button>` : `<button disabled>✅ Sudah diterima ${o.driver||''}</button>`}
-      </div>
-    `).join('') || "<p style='text-align:center;color:#888'>Belum ada order</p>";
-
-  }catch(e){ console.log(e); }
-}
-
-async function terima(id){
-  const nama = prompt("Nama driver:");
-  if(!nama) return;
-  await fetch(API + "/api/accept", {
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body: JSON.stringify({id, driver: nama})
-  });
-  alert("Order diterima!");
-  cekOrder();
-}
-
-cekOrder();
-setInterval(cekOrder, 3000);
+let bunyiAktif = false; let online = false; let sudahBunyi = new Set();
+document.getElementById('namaDriver').value = localStorage.getItem('kamoj_nama') || "";
+document.getElementById('platDriver').value = localStorage.getItem('kamoj_plat') || "";
+document.getElementById('lokasiDriver').value = localStorage.getItem('kamoj_lokasi') || "";
+function simpanProfil(){ localStorage.setItem('kamoj_nama', document.getElementById('namaDriver').value); localStorage.setItem('kamoj_plat', document.getElementById('platDriver').value); localStorage.setItem('kamoj_lokasi', document.getElementById('lokasiDriver').value); alert("Profil tersimpan! Klik GO ONLINE"); }
+function aktifkanBunyi(){ bunyiAktif = true; document.getElementById('bunyiBtn').innerText = "✅ BUNYI AKTIF"; document.getElementById('bunyiBtn').disabled = true; document.getElementById('beep').play().catch(()=>{}); }
+function goOnline(){ const nama = document.getElementById('namaDriver').value; if(!nama){ alert("Isi Nama dulu!"); return; } simpanProfil(); online = true; document.getElementById('statusOnline').innerText = "🟢 ONLINE - " + nama; document.getElementById('statusOnline').style.color = "#00FF00"; alert("Kamu ONLINE!"); cekOrder(); }
+function goOffline(){ online = false; document.getElementById('statusOnline').innerText = "🔴 OFFLINE"; document.getElementById('statusOnline').style.color = "#fff"; document.getElementById('status').innerText = "💤 Kamu OFFLINE"; }
+async function cekOrder(){ try{ const res = await fetch(API + "/api/orders"); const data = await res.json(); const orders = data.orders || []; const menunggu = orders.filter(o => o.status === "cari_driver"); if(!online){ document.getElementById('list').innerHTML = "<p style='text-align:center;color:#888'>Kamu OFFLINE. Klik GO ONLINE buat narik.</p>"; return; } document.getElementById('status').innerHTML = menunggu.length > 0 ? `🔥 ADA ${menunggu.length} ORDER BARU!` : `⏳ Menunggu order... (${new Date().toLocaleTimeString()})`; menunggu.forEach(o => { if(!sudahBunyi.has(o.id)){ sudahBunyi.add(o.id); if(bunyiAktif){ document.getElementById('beep').play().catch(()=>{}); setTimeout(()=>document.getElementById('beep').play().catch(()=>{}), 600); setTimeout(()=>document.getElementById('beep').play().catch(()=>{}), 1200); if(navigator.vibrate) navigator.vibrate([500,200,500]); } } }); document.getElementById('list').innerHTML = orders.slice().reverse().map(o => `<div class="order ${o.status==='cari_driver'?'baru':''}"><b>${o.nama || 'Customer'}</b> - ${o.telp || ''}<br>📍 Dari: ${o.dari || '-'}<br>🎯 Ke: ${o.ke || '-'}<br>🛵 ${o.layanan || ''} - <b>Rp ${(o.harga||0).toLocaleString('id-ID')}</b><br><small>${o.createdAt ? new Date(o.createdAt).toLocaleString('id-ID') : ''} | ${o.status}</small><br><br>${o.status==='cari_driver' ? `<button class="btnHijau" onclick="terima('${o.id}')">✅ TERIMA</button><button class="btnMerah" onclick="tolak('${o.id}')">❌ TOLAK - Lempar ke driver lain</button>` : `<button class="btnAbu" disabled>✅ Diambil ${o.driver||''}</button>`}</div>`).join('') || "<p style='text-align:center;color:#888'>Belum ada order</p>"; }catch(e){} }
+async function terima(id){ const nama = localStorage.getItem('kamoj_nama') || "Driver"; const plat = localStorage.getItem('kamoj_plat') || ""; await fetch(API + "/api/accept", {method:"POST",headers:{"Content-Type":"application/json"},body: JSON.stringify({id, driver: nama + " ("+plat+")"})}); alert("Order diterima! Gas jemput!"); cekOrder(); }
+function tolak(id){ sudahBunyi.delete(id); alert("Kamu TOLAK, order dilempar ke driver lain."); cekOrder(); }
+cekOrder(); setInterval(cekOrder, 3000);
+</script>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }
 </script>
 </body>
 </html>
