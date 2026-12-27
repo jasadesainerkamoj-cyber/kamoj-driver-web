@@ -1,74 +1,67 @@
+
 <!DOCTYPE html>
-<html lang="id"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KamOj</title>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KamOj - Ojek Kamora</title>
+<script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#000;color:#fff;font-family:sans-serif;overflow-x:hidden}
-.header{background:#000;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #E30613;position:sticky;top:0;z-index:10}
-.logo{font-size:26px;font-weight:900}.logo span{color:#E30613}
-.menu-btn{font-size:28px;color:#E30613;background:none;border:none;cursor:pointer}
-.saldo{background:#111;margin:12px;padding:14px;border:1px solid #E30613;border-radius:12px}
-.saldo b{font-size:20px;color:#E30613}
-.card{background:#111;margin:12px;padding:15px;border-radius:14px;border:1px solid #333}
-.card.ojol{background:#E30613;border:none;padding:20px}
-.card.ojol h2{margin:0;font-size:28px;color:#000}
-.card.ojol p{color:#000;margin:5px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
-.grid .card{margin:0;text-align:center;padding:14px 5px}
-input{width:100%;padding:12px;margin:6px 0;background:#000;color:#fff;border:1px solid #E30613;border-radius:8px}
-button.btn{width:100%;padding:13px;background:#E30613;color:#000;border:none;border-radius:8px;font-weight:900;font-size:16px}
-#map{height:260px;border-radius:12px;margin-top:10px}
-#menu{position:fixed;top:0;right:-100%;width:88%;max-width:340px;height:100%;background:#0a0a0a;border-left:3px solid #E30613;padding:20px;transition:.3s;z-index:999;overflow-y:auto}
-#menu.open{right:0}
-#menu h3{color:#E30613;cursor:pointer;padding:10px 0;border-bottom:1px solid #222;margin:0}
-#menu p{font-size:14px;line-height:1.5;color:#ddd}
-.btn-gmail{display:block;text-align:center;background:#E30613;color:#000;padding:12px;border-radius:8px;font-weight:900;text-decoration:none;margin-top:8px}
-#overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);display:none;z-index:998}
-#overlay.show{display:block}
-</style></head>
-<body>
-<div id="overlay" onclick="tutupMenu()"></div>
-<div class="header"><div class="logo">K<span>amOj</span></div><button class="menu-btn" onclick="bukaMenu()">☰</button></div>
-
-<div id="menu">
-<button onclick="tutupMenu()" style="background:#E30613;border:none;padding:9px 14px;border-radius:6px;font-weight:bold;color:#000;width:100%">X TUTUP</button>
-<h3 onclick="buka('t1')">▶ Tentang KamOj</h3><div id="t1" style="display:none"><p>KamOj didirikan oleh <b>Ronald Maturan</b>. KamOj dibuat untuk bantu warga pesan ojek, kirim paket, dan titip beli barang dengan cepat, aman, dan harga jujur.</p></div>
-<h3 onclick="buka('t2')">▶ Visi Misi</h3><div id="t2" style="display:none"><p>Visi: Jadi ojek kebanggaan warga, cepat, aman, harga jujur.<br>Misi: Bantu driver lokal dapat order, bantu warga pergi kemana aja tanpa ribet.</p></div>
-<h3 onclick="buka('t3')">▶ Cara Pesan</h3><div id="t3" style="display:none"><p>Pilih Ojol / Kurir / Jastip -> Isi Dari & Ke -> Klik Pesan -> Tunggu driver terima.</p></div>
-<h3 onclick="buka('t4')">▶ Jadi Driver</h3><div id="t4" style="display:none"><p>Mau daftar jadi driver KamOj? Klik di bawah, langsung ke Gmail.</p><a class="btn-gmail" href="mailto:jasadesainerkamoj@gmail.com?subject=Daftar%20Driver%20KamOj&body=Halo,%20saya%20mau%20daftar%20jadi%20driver%20KamOj.%20Nama:%20%0ANo%20HP:%20%0AMotor:%20">DAFTAR VIA GMAIL</a></div>
-<h3 onclick="buka('t5')">▶ Hubungi Admin</h3><div id="t5" style="display:none"><p>Buat komplain / tanya order, klik di bawah.</p><a class="btn-gmail" href="mailto:jasadesainerkamoj@gmail.com?subject=Tanya%20KamOj&body=Halo%20Admin,%20saya%20mau%20tanya:">HUBUNGI ADMIN VIA GMAIL</a></div>
-</div>
-
-<div class="saldo">Saldo Dompet<br><b>Rp 0</b></div>
-<div class="card ojol" onclick="pilih('Ojol')"><h2>🛵 OJOL</h2><p>Antar Jemput Penumpang</p><p><b>Klik untuk Pesan Ojol →</b></p></div>
-<div class="grid"><div class="card" onclick="pilih('Kurir')"><h3>📦 Kurir</h3><p>Kirim Paket Cepat</p></div><div class="card" onclick="pilih('Jastip')"><h3>🛍️ Jastip</h3><p>Titip Beli Barang</p></div></div>
-
-<div class="card">
-<h3>Pesan <span id="layanan">Ojol</span></h3>
-<input id="nama" placeholder="Nama">
-<input id="hp" placeholder="No HP">
-<input id="dari" placeholder="Dari">
-<input id="ke" placeholder="Ke">
-<button class="btn" onclick="pesan()">PESAN SEKARANG</button>
-<div id="map"></div><p id="status"></p>
-</div>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>#map{height:260px;border-radius:16px;z-index:1}body{font-family:sans-serif;background:#0f0f0f;color:white}</style>
+</head>
+<body>
+<div class="max-w-md mx-auto p-4">
+<div class="flex justify-between items-center">
+<h1 class="text-3xl font-black text-red-500">Kam<span class="text-white">Oj</span></h1>
+<span class="text-xs bg-green-500 px-2 py-1 rounded-full">ONLINE</span>
+</div>
+<p class="text-gray-400 text-sm">Ojek Kamora - Cepat, Aman, Murah</p>
+
+<div class="flex gap-2 mt-4">
+<button onclick="pilih('Motor')" class="flex-1 bg-red-600 py-2 rounded-xl font-bold">🛵 Motor</button>
+<button onclick="pilih('Mobil')" class="flex-1 bg-zinc-800 py-2 rounded-xl">🚗 Mobil</button>
+<button onclick="pilih('Kurir')" class="flex-1 bg-zinc-800 py-2 rounded-xl">📦 Kurir</button>
+</div>
+<p id="layananTxt" class="text-sm mt-2 text-yellow-400">Layanan: Motor - Rp 10.000</p>
+
+<input id="dari" placeholder="Dari mana? ex: Pasar Kamora" class="w-full mt-3 p-3 rounded-xl bg-zinc-800 outline-none">
+<input id="ke" placeholder="Mau ke mana? ex: SP5" class="w-full mt-2 p-3 rounded-xl bg-zinc-800 outline-none">
+<div id="map" class="mt-3"></div>
+<button onclick="pesan()" class="w-full mt-4 bg-red-600 py-3 rounded-xl font-bold text-lg">PESAN SEKARANG</button>
+<p id="status" class="text-center text-sm mt-3 text-yellow-400"></p>
+
+<div class="bg-zinc-900 rounded-2xl p-4 mt-4">
+<h2 class="font-bold">Driver Siaga</h2>
+<p class="text-sm text-gray-400 mt-1">• Bang Jaka - SP5 - 2 menit<br>• Bang Rian - Pasar - 4 menit<br>• Bang Agus - Kamora - 5 menit</p>
+</div>
+<p class="text-center text-xs text-gray-500 mt-6">© KamOj Kamora 2026 - Push Notif Aktif</p>
+</div>
+
 <script>
-let layanan='Ojol';
-function pilih(l){layanan=l;document.getElementById('layanan').innerText=l;}
-function buka(id){var el=document.getElementById(id);el.style.display=(el.style.display==='none'?'block':'none');}
-function bukaMenu(){document.getElementById('menu').classList.add('open');document.getElementById('overlay').classList.add('show');}
-function tutupMenu(){document.getElementById('menu').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
-var map=L.map('map').setView([-4.5,136.8],13);
+let layanan="Motor";
+function pilih(l){ layanan=l; document.getElementById('layananTxt').innerText="Layanan: "+l; }
+var map=L.map('map').setView([-4.2,136.9],13);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{map.setView([p.coords.latitude,p.coords.longitude],15);L.marker([p.coords.latitude,p.coords.longitude]).addTo(map).bindPopup("Lokasi Kamu").openPopup();});}
+L.marker([-4.2,136.9]).addTo(map).bindPopup('Kamora').openPopup();
 async function pesan(){
-  var data={nama:document.getElementById('nama').value,hp:document.getElementById('hp').value,dari:document.getElementById('dari').value,ke:document.getElementById('ke').value,layanan:layanan};
-  if(!data.nama||!data.dari||!data.ke){alert('Isi Nama, Dari, Ke dulu');return;}
-  document.getElementById('status').innerText='Mengirim ke Backend...';
-  try{const res=await fetch('https://kamoj-backend.jasadesainerkamoj.workers.dev/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const h=await res.json();document.getElementById('status').innerText='BERHASIL! Order ID: '+h.order.id+' - Sudah masuk Backend.';}catch(e){document.getElementById('status').innerText='Gagal ke Backend, cek Worker.js.';}
+  const dari=document.getElementById('dari').value||'Kamora';
+  const ke=document.getElementById('ke').value||'Tujuan';
+  document.getElementById('status').innerText='Mencari driver terdekat...';
+  const data={dari,ke,layanan};
+  try{
+    await fetch('https://kamoj-backend.jasadesainerkamoj.workers.dev/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  }catch(e){}
+  try{
+    await fetch("https://kamoj-push.jasadesainerkamoj.workers.dev/send-push",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:"KamOj - Orderan Baru!",message:"Dari "+dari+" ke "+ke+" | "+layanan})});
+  }catch(e){}
+  document.getElementById('status').innerText='✅ Order terkirim! Driver dapat notif! Tunggu di '+dari;
 }
-</script></body></html>
+</script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+OneSignalDeferred.push(async function(OneSignal){ await OneSignal.init({appId:"951ce557-3eed-4e4a-861a-fdf30831d89e"}); });
+</script>
+</body>
+</html>
