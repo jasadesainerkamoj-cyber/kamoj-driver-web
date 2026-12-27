@@ -13,36 +13,34 @@ export default {
     };
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
 
-    // Customer bikin order - masuk ke Backend, BUKAN ke Gmail / WA
+    // Root - buat tes
+    if (url.pathname === "/") {
+      return new Response(JSON.stringify({ message: "KamOj Backend Jalan!" }), { headers: cors });
+    }
+
+    // Customer bikin order - masuk ke Backend
     if (url.pathname === "/api/order" && request.method === "POST") {
       const o = await request.json();
-      o.id = Date.now();
+      o.id = Date.now().toString();
       o.status = "cari_driver";
-      o.created = new Date().toISOString();
+      o.createdAt = new Date().toISOString();
       orders.push(o);
       return new Response(JSON.stringify({ sukses: true, order: o }), { headers: cors });
     }
 
-    // Driver liat order masuk - ini yang dipakai WebSocket / Polling
-    if (url.pathname === "/api/orders") {
-      return new Response(JSON.stringify(orders.filter(x => x.status === "cari_driver")), { headers: cors });
+    // Driver liat order masuk
+    if (url.pathname === "/api/orders" && request.method === "GET") {
+      return new Response(JSON.stringify({ sukses: true, orders: orders }), { headers: cors });
     }
 
     // Driver terima order
-    if (url.pathname === "/api/order/terima" && request.method === "POST") {
+    if (url.pathname === "/api/accept" && request.method === "POST") {
       const { id, driver } = await request.json();
-      let o = orders.find(x => x.id == id);
+      const o = orders.find(x => x.id === id);
       if (o) { o.status = "diterima"; o.driver = driver; }
       return new Response(JSON.stringify({ sukses: true, order: o }), { headers: cors });
     }
 
-    // Driver kirim lokasi GPS
-    if (url.pathname === "/api/driver/lokasi" && request.method === "POST") {
-      const d = await request.json();
-      drivers[d.id] = d;
-      return new Response(JSON.stringify({ sukses: true }), { headers: cors });
-    }
-
-    return new Response(JSON.stringify({ KamOjek: "Backend Jalan", total_order: orders.length }), { headers: cors });
+    return new Response(JSON.stringify({ error: "Not Found" }), { status: 404, headers: cors });
   }
 }
