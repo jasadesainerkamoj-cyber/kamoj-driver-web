@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Driver KamOj - ON OFF + Ambil Order</title>
+<title>Driver KamOj</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#f5f5f5;padding:14px}
@@ -14,7 +14,6 @@ button{padding:10px 14px;background:#000;color:#FFD500;border:none;border-radius
 .card{background:#fff;padding:14px;border-radius:12px;margin-bottom:10px}
 .harga{font-size:18px;font-weight:bold;color:green;margin-top:6px}
 .ambil{width:100%;padding:12px;background:#FFD500;color:#000;border:none;border-radius:10px;font-weight:bold;margin-top:8px}
-.diambil{background:#eee;color:#666}
 #onoff{width:100%;padding:16px;font-size:18px;border:none;border-radius:12px;font-weight:bold;margin:10px 0}
 .on{background:#00c853;color:#fff}
 .off{background:#d50000;color:#fff}
@@ -23,13 +22,13 @@ button{padding:10px 14px;background:#000;color:#FFD500;border:none;border-radius
 </head>
 <body>
 <h1>Driver KamOj</h1>
-<p>1. Isi nama + HP, 2. Pencet ON biar order masuk, 3. Pencet AMBIL kalau ada order.</p>
-<input id="namaDriver" placeholder="Nama Driver, contoh: Budi">
+<p>Pencet ON dulu, baru order muncul. Kalau ada order, pencet AMBIL.</p>
+<input id="namaDriver" placeholder="Nama Driver">
 <input id="hpDriver" placeholder="No HP Driver">
-<button id="onoff" class="off" onclick="toggleOnOff()">🔴 OFF - Lagi Gak Narik</button>
-<div id="statusBox" style="background:#ffebee">Status: OFF - Order tidak masuk</div>
+<button id="onoff" class="off" onclick="toggleOnOff()">🔴 OFF - Pencet Untuk ON</button>
+<div id="statusBox" style="background:#ffebee">Status: OFF</div>
 <button onclick="loadOrders()">🔄 Refresh Order</button>
-<div id="list">Isi nama dulu, terus pencet ON.</div>
+<div id="list">Kamu masih OFF. Pencet tombol merah di atas.</div>
 <script>
 const API = 'https://kamoj-backend.jasadesainerkamoj.workers.dev';
 let isOn = false;
@@ -37,32 +36,26 @@ function updateUI(){
   let btn = document.getElementById('onoff');
   let box = document.getElementById('statusBox');
   if(isOn){
-    btn.className = 'on'; btn.innerText = '🟢 ON - Siap Narik';
-    box.style.background = '#e8f5e9'; box.innerText = 'Status: ON - Order akan masuk ke kamu';
+    btn.className = 'on'; btn.innerText = '🟢 ON - Siap Narik (Pencet Untuk OFF)';
+    box.style.background = '#e8f5e9'; box.innerText = 'Status: ON - Order akan masuk';
   } else {
-    btn.className = 'off'; btn.innerText = '🔴 OFF - Lagi Gak Narik';
-    box.style.background = '#ffebee'; box.innerText = 'Status: OFF - Order tidak masuk';
-    document.getElementById('list').innerHTML = 'Kamu OFF. Pencet ON dulu biar order muncul.';
+    btn.className = 'off'; btn.innerText = '🔴 OFF - Pencet Untuk ON';
+    box.style.background = '#ffebee'; box.innerText = 'Status: OFF';
+    document.getElementById('list').innerHTML = 'Kamu masih OFF. Pencet tombol merah di atas.';
   }
 }
-async function toggleOnOff(){
-  let driver = document.getElementById('namaDriver').value;
-  let hp = document.getElementById('hpDriver').value;
-  if(!driver || !hp){ alert('Isi nama + HP driver dulu kak'); return; }
+function toggleOnOff(){
   isOn = !isOn;
   updateUI();
-  try{
-    await fetch(API + '/api/driver-status', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama: driver, hp, status: isOn ? 'on' : 'off'})});
-  }catch(e){}
   if(isOn) loadOrders();
 }
 async function loadOrders(){
-  if(!isOn){ return; }
+  if(!isOn) return;
   try{
     let res = await fetch(API + '/api/orders');
     let data = await res.json();
     let orders = (data.orders || []).filter(o => o.status === 'baru');
-    if(orders.length===0){ document.getElementById('list').innerHTML='<p>Belum ada order baru. Tunggu ya, lagi ON.</p>'; return; }
+    if(orders.length===0){ document.getElementById('list').innerHTML='<p>Belum ada order baru. Kamu sudah ON, tunggu ya.</p>'; return; }
     document.getElementById('list').innerHTML = orders.map(o=>`
       <div class="card">
         <b>${o.nama||'-'}</b> - ${o.nohp||'-'}<br>
@@ -76,13 +69,12 @@ async function loadOrders(){
 }
 async function ambilOrder(id){
   if(!isOn){ alert('Kamu masih OFF, pencet ON dulu'); return; }
-  let driver = document.getElementById('namaDriver').value;
-  let driverHp = document.getElementById('hpDriver').value;
+  let driver = document.getElementById('namaDriver').value || 'Driver';
+  let driverHp = document.getElementById('hpDriver').value || '';
   let res = await fetch(API + '/api/ambil', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id, driver, driverHp})});
   let data = await res.json();
   if(!data.sukses){ alert(data.message); loadOrders(); return; }
   alert('Berhasil! Order ini jadi punya kamu.');
-  // Setelah ambil, langsung kasih tombol WA
   document.getElementById('list').innerHTML = `<div class="card"><b>Order berhasil diambil!</b><br>Pelanggan: ${data.order.nama} - ${data.order.nohp}<br><div class="harga">Rp ${data.order.harga.toLocaleString('id-ID')}</div><a href="https://wa.me/${(data.order.nohp||'').replace(/[^0-9]/g,'')}" target="_blank"><button class="ambil">💬 WA Pelanggan Sekarang</button></a></div>`;
 }
 updateUI();
