@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -54,28 +55,36 @@ async function loadOrders(){
   try{
     let res = await fetch(API + '/api/orders');
     let data = await res.json();
-    let orders = (data.orders || []).filter(o => o.status === 'baru');
-    if(orders.length===0){ document.getElementById('list').innerHTML='<p>Belum ada order baru. Kamu sudah ON, tunggu ya.</p>'; return; }
-    document.getElementById('list').innerHTML = orders.map(o=>`
-      <div class="card">
-        <b>${o.nama||'-'}</b> - ${o.nohp||'-'}<br>
-        <span>Tujuan: ${o.tujuan||'-'}</span><br>
-        <span>${o.kendaraan||'Motor'} - ${o.jarakKm||'?'} Km - ${new Date(o.createdAt).toLocaleString('id-ID')}</span>
-        <div class="harga">Rp ${(o.harga||0).toLocaleString('id-ID')}</div>
-        <button class="ambil" onclick="ambilOrder('${o.id}')">🚀 AMBIL ORDER INI</button>
-      </div>
-    `).join('');
+    let all = data.orders || [];
+    let orders = all.filter(o => {
+      let s = (o.status || '').toLowerCase();
+      return s === 'baru' || s === 'diterima' || s === 'menunggu' || s === 'pending' || s === '' || !o.driver;
+    });
+    if(orders.length===0){ document.getElementById('list').innerHTML='<p>Belum ada order baru. Kamu sudah ON, tunggu ya. Total di backend: '+all.length+' order.</p>'; return; }
+    document.getElementById('list').innerHTML = orders.map(o=>{
+      let nama = o.nama || '-';
+      let hp = o.nohp || o.hp || '-';
+      let dari = o.dari || 'Titik Jemput';
+      let ke = o.tujuan || o.ke || '-';
+      let kend = o.kendaraan || o.layanan || 'Motor';
+      let jarak = o.jarakKm || o.jarak || '?';
+      let harga = o.harga || 0;
+      let tgl = o.createdAt ? new Date(o.createdAt).toLocaleString('id-ID') : '';
+      return `<div class="card"><b>${nama}</b> - ${hp}<br><span>Dari: ${dari}</span><br><span>Ke: ${ke}</span><br><span>${kend} - ${jarak} Km - ${tgl} - Status: ${o.status||'-'}</span><div class="harga">Rp ${Number(harga).toLocaleString('id-ID')}</div><button class="ambil" onclick="ambilOrder('${o.id}')">🚀 AMBIL ORDER INI</button></div>`;
+    }).join('');
   }catch(e){ document.getElementById('list').innerHTML='Gagal: '+e.message; }
 }
 async function ambilOrder(id){
   if(!isOn){ alert('Kamu masih OFF, pencet ON dulu'); return; }
   let driver = document.getElementById('namaDriver').value || 'Driver';
   let driverHp = document.getElementById('hpDriver').value || '';
-  let res = await fetch(API + '/api/ambil', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id, driver, driverHp})});
-  let data = await res.json();
-  if(!data.sukses){ alert(data.message); loadOrders(); return; }
-  alert('Berhasil! Order ini jadi punya kamu.');
-  document.getElementById('list').innerHTML = `<div class="card"><b>Order berhasil diambil!</b><br>Pelanggan: ${data.order.nama} - ${data.order.nohp}<br><div class="harga">Rp ${data.order.harga.toLocaleString('id-ID')}</div><a href="https://wa.me/${(data.order.nohp||'').replace(/[^0-9]/g,'')}" target="_blank"><button class="ambil">💬 WA Pelanggan Sekarang</button></a></div>`;
+  try{
+    let res = await fetch(API + '/api/ambil', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id, driver, driverHp})});
+    let data = await res.json();
+    if(!data.sukses && !data.success){ alert(data.message || 'Gagal ambil, coba Refresh'); loadOrders(); return; }
+    alert('Berhasil! Order ini jadi punya kamu.');
+    document.getElementById('list').innerHTML = `<div class="card"><b>Order berhasil diambil!</b><br>Pelanggan: ${(data.order||{}).nama||''} - ${(data.order||{}).nohp||(data.order||{}).hp||''}</div>`;
+  }catch(e){ alert('Gagal ambil: '+e.message); }
 }
 updateUI();
 setInterval(()=>{ if(isOn) loadOrders(); },10000);
