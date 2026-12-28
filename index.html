@@ -1,58 +1,146 @@
+
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KamOj</title><script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><style>#map{height:260px}</style></head>
-<body class="bg-zinc-950 text-white">
-<div class="max-w-md mx-auto pb-20 relative">
-<!-- HEADER + GARIS 3 -->
-<div class="p-4 flex justify-between items-center sticky top-0 bg-zinc-950 z-20"><b class="text-3xl text-red-500">KamOj</b><button onclick="toggleMenu()" class="text-3xl leading-none px-2">☰</button></div>
-<!-- MENU SAMPING KANAN -->
-<div id="menu" class="hidden fixed top-0 right-0 h-full w-64 bg-zinc-900 z-30 p-4 shadow-2xl">
-<div class="flex justify-between items-center mb-4"><b class="text-xl text-red-500">Menu</b><button onclick="toggleMenu()" class="text-2xl">✕</button></div>
-<button onclick="show('home');toggleMenu()" class="block w-full text-left p-3 bg-zinc-800 rounded-xl mb-2">🏠 Beranda / Pesan</button>
-<button onclick="show('tentang');toggleMenu()" class="block w-full text-left p-3 bg-zinc-800 rounded-xl mb-2">ℹ️ Tentang KamOj</button>
-<button onclick="show('visi');toggleMenu()" class="block w-full text-left p-3 bg-zinc-800 rounded-xl mb-2">🎯 Visi & Misi</button>
-<button onclick="show('layanan');toggleMenu()" class="block w-full text-left p-3 bg-zinc-800 rounded-xl mb-2">🛵 Layanan & Harga</button>
-<div class="mt-4 text-xs text-zinc-400">KamOj - Kamora, Papua<br>WA Admin: 0812-xxxx-xxxx</div>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KamOj - Ojek Kamora</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+header{background:#FFD500;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000}
+header b{font-size:20px}
+#burger{font-size:24px;background:none;border:none;cursor:pointer}
+#menu{display:none;position:fixed;top:0;right:0;width:260px;height:100%;background:#fff;z-index:2000;padding:20px;box-shadow:-2px 0 10px rgba(0,0,0,.2)}
+#menu a{display:block;padding:12px 0;border-bottom:1px solid #eee;text-decoration:none;color:#111;font-weight:bold}
+#menu button{margin-top:20px;padding:10px;width:100%;background:#FFD500;border:none;border-radius:8px;font-weight:bold}
+#map{height:300px;width:100%;z-index:1}
+.box{padding:14px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.vehicle{display:flex;gap:10px;margin:10px 0}
+.vehicle button{flex:1;padding:12px;border:2px solid #ddd;border-radius:12px;background:#fff;font-weight:bold}
+.vehicle button.active{border-color:#000;background:#FFD500}
+#harga{font-size:22px;font-weight:bold;text-align:center;margin:10px 0}
+#pesan{width:100%;padding:14px;background:#000;color:#FFD500;border:none;border-radius:12px;font-size:16px;font-weight:bold}
+.page{display:none;padding:16px}
+.page h2{margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<header><b>KamOj</b><button id="burger" onclick="toggleMenu()">☰</button></header>
+
+<div id="menu">
+<a href="#" onclick="showPage('tentang')">Tentang KamOj</a>
+<a href="#" onclick="showPage('visi')">Visi Misi</a>
+<a href="#" onclick="showPage('hubungi')">Hubungi Kami</a>
+<a href="#" onclick="showPage('mitra')">Daftar Mitra</a>
+<button onclick="toggleMenu()">Tutup</button>
 </div>
-<!-- HOME -->
+
+<!-- HALAMAN UTAMA / PEMESANAN -->
 <div id="home">
-<div id="map" class="rounded-xl mx-4"></div>
-<div class="p-4">
-<input id="dari" value="Pasar Kamora" class="w-full p-3 rounded-xl bg-zinc-800 outline-none mb-2">
-<input id="ke" placeholder="Mau ke mana? ex: SP5 / RSUD" class="w-full p-3 rounded-xl bg-zinc-800 outline-none mb-2">
-<input id="nohp" type="tel" placeholder="Nomor HP / WA" class="w-full p-3 rounded-xl bg-zinc-800 outline-none mb-2">
-<div class="grid grid-cols-2 gap-2 mb-2">
-<button onclick="setL('Motor',10000,this)" class="layanan bg-red-600 p-3 rounded-xl font-bold">🛵 Motor Rp 10rb</button>
-<button onclick="setL('Mobil',25000,this)" class="layanan bg-zinc-800 p-3 rounded-xl font-bold">🚗 Mobil Rp 25rb</button>
+<div id="map"></div>
+<div class="box">
+<input id="nama" placeholder="Nama kamu">
+<input id="nohp" placeholder="No HP">
+<label>Titik Jemput (geser pin merah)</label>
+<label>Titik Tujuan (geser pin biru)</label>
+<input id="tujuan" placeholder="Tulis patokan tujuan, contoh: Pasar Lama">
+<div class="vehicle">
+<button id="btnMotor" class="active" onclick="setL('Motor',this)">Motor</button>
+<button id="btnMobil" onclick="setL('Mobil',this)">Mobil</button>
 </div>
-<div class="flex justify-between bg-zinc-900 p-3 rounded-xl mb-2"><span>Harga</span><b id="harga" class="text-red-400">Rp 10.000</b></div>
-<button onclick="pesan()" class="w-full bg-red-600 p-4 rounded-xl font-black text-lg">PESAN KamOj</button>
-<p id="status" class="text-center mt-2 text-yellow-400 text-sm"></p>
-</div></div>
+<div id="harga">Harga: -</div>
+<div id="jarakInfo" style="text-align:center;font-size:13px;color:#666"></div>
+<button id="pesan" onclick="pesan()">PESAN SEKARANG</button>
+<p style="text-align:center;font-size:12px;color:#888;margin-top:8px">Order langsung ke driver terdekat dari titik jemput kamu</p>
+</div>
+</div>
+
 <!-- TENTANG -->
-<div id="tentang" class="hidden p-4"><h2 class="text-2xl font-black text-red-500 mb-2">Tentang KamOj</h2><p class="text-zinc-300 leading-relaxed">KamOj adalah ojek online asli Kamora, Papua. Dibuat anak Kamora untuk warga Kamora. Pesan motor & mobil cepat, harga jelas di awal, driver orang lokal yang kenal jalan Kamora, SP1 sampai SP12, Pasar, RSUD, sampai Pelabuhan.</p><div class="bg-zinc-900 p-3 rounded-xl mt-3"><b>Kontak</b><br>WA Admin: 0812-xxxx-xxxx<br>Alamat: Pasar Kamora, Timika</div></div>
-<!-- VISI -->
-<div id="visi" class="hidden p-4"><h2 class="text-2xl font-black text-red-500 mb-2">Visi & Misi</h2><div class="bg-zinc-900 p-4 rounded-xl mb-2"><b class="text-yellow-400">VISI</b><p>Menjadi transportasi online nomor 1 di Kamora yang cepat, aman, dan harga jujur.</p></div><div class="bg-zinc-900 p-4 rounded-xl"><b class="text-yellow-400">MISI</b><p>1. Driver lokal dapat penghasilan layak<br>2. Penumpang aman & tepat waktu<br>3. Harga transparan<br>4. Buka kerja untuk anak muda Kamora</p></div></div>
-<!-- LAYANAN -->
-<div id="layanan" class="hidden p-4"><h2 class="text-2xl font-black text-red-500 mb-2">Layanan</h2><div class="space-y-2"><div class="bg-zinc-900 p-4 rounded-xl">🛵 <b>Motor</b> - Rp 10.000</div><div class="bg-zinc-900 p-4 rounded-xl">🚗 <b>Mobil</b> - Rp 25.000</div><div class="bg-zinc-900 p-4 rounded-xl">📦 <b>Kurir</b> - Rp 10.000</div><div class="bg-zinc-900 p-4 rounded-xl">🛒 <b>Belanja</b> - Titip belanja pasar</div></div></div>
-</div>
+<div id="tentang" class="page"><h2>Tentang KamOj</h2><p>KamOj adalah ojek lokal Kamora, Papua. Dibuat untuk warga Kamora biar pesan ojek lebih cepat, harga jelas, dan driver-nya orang Kamora sendiri.</p><button onclick="backHome()">Kembali</button></div>
+<div id="visi" class="page"><h2>Visi Misi</h2><p><b>Visi:</b> Jadi transportasi andalan warga Kamora yang cepat, aman, dan terjangkau.</p><br><p><b>Misi:</b><br>1. Harga jelas sesuai jarak<br>2. Driver terdekat yang melayani<br>3. Warga Kamora saling bantu lewat KamOj</p><button onclick="backHome()">Kembali</button></div>
+<div id="hubungi" class="page"><h2>Hubungi Kami</h2><input id="hNama" placeholder="Nama"><textarea id="hPesan" placeholder="Tulis pesan kamu..."></textarea><button id="pesan" onclick="kirimHubungi()">Kirim Pesan</button><br><br><button onclick="backHome()">Kembali</button></div>
+<div id="mitra" class="page"><h2>Daftar Mitra</h2><input id="mNama" placeholder="Nama Lengkap"><input id="mHp" placeholder="No HP"><select id="mKendaraan"><option value="Motor">Motor</option><option value="Mobil">Mobil</option></select><input id="mPlat" placeholder="Plat Nomor"><button id="pesan" onclick="daftarMitra()">Daftar Jadi Mitra</button><br><br><button onclick="backHome()">Kembali</button></div>
+
 <script>
-function toggleMenu(){document.getElementById('menu').classList.toggle('hidden');}
-function show(id){['home','tentang','visi','layanan'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
-let layanan='Motor',harga=10000;
-let map=L.map('map').setView([-4.2,136.8],14);
+let map = L.map('map').setView([-4.2, 136.8], 14);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-let marker=L.marker([-4.2,136.8],{draggable:true}).addTo(map);
-function setL(v,h,el){layanan=v;harga=h;document.getElementById('harga').innerText='Rp '+h.toLocaleString('id-ID');document.querySelectorAll('.layanan').forEach(b=>b.classList.replace('bg-red-600','bg-zinc-800'));el.classList.replace('bg-zinc-800','bg-red-600');}
-async function pesan(){
-const dari=document.getElementById('dari').value||'Titik di Peta';
-const ke=document.getElementById('ke').value||'Tujuan';
-const nohp=document.getElementById('nohp').value||'-';
-if(nohp=='-'){alert('Isi Nomor HP dulu!');return;}
-const pos=marker.getLatLng();
-document.getElementById('status').innerText='Mencari driver...';
-const data={dari,ke,layanan,nohp,harga,lat:pos.lat,lng:pos.lng,map:'https://www.google.com/maps?q='+pos.lat+','+pos.lng};
-try{await fetch('https://kamoj-backend.jasadesainerkamoj.workers.dev/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});}catch(e){}
-try{await fetch('https://kamoj-push.jasadesainerkamoj.workers.dev/send-push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:'KamOj - Orderan Baru!',message:'Dari '+dari+' ke '+ke+' | '+layanan+' Rp '+harga+' | HP: '+nohp+' | Map: '+data.map})});}catch(e){}
-document.getElementById('status').innerText='✅ Terkirim! Driver akan hubungi '+nohp;
+let markerJemput = L.marker([-4.2, 136.8], {draggable:true}).addTo(map).bindPopup("Titik Jemput");
+let markerTujuan = L.marker([-4.19, 136.81], {draggable:true}).addTo(map).bindPopup("Titik Tujuan");
+
+let kendaraan = 'Motor';
+let hargaFinal = 0;
+let jarakKm = 0;
+
+function toggleMenu(){ let m=document.getElementById('menu'); m.style.display = m.style.display=='block' ? 'none' : 'block'; }
+function showPage(id){ toggleMenu(); document.getElementById('home').style.display='none'; document.querySelectorAll('.page').forEach(p=>p.style.display='none'); document.getElementById(id).style.display='block'; }
+function backHome(){ document.querySelectorAll('.page').forEach(p=>p.style.display='none'); document.getElementById('home').style.display='block'; }
+
+function setL(k, el){
+  kendaraan = k;
+  document.getElementById('btnMotor').classList.remove('active');
+  document.getElementById('btnMobil').classList.remove('active');
+  el.classList.add('active');
+  hitungHarga();
 }
-</script></body></html>
+
+async function hitungHarga(){
+  let j = markerJemput.getLatLng();
+  let t = markerTujuan.getLatLng();
+  try{
+    let url = `https://router.project-osrm.org/route/v1/driving/${j.lng},${j.lat};${t.lng},${t.lat}?overview=false`;
+    let res = await fetch(url);
+    let data = await res.json();
+    let meter = data.routes[0].distance;
+    jarakKm = meter / 1000;
+    let dasar = kendaraan === 'Motor' ? 5000 : 10000;
+    let perKm = kendaraan === 'Motor' ? 2500 : 5000;
+    hargaFinal = Math.round(dasar + (jarakKm * perKm));
+    document.getElementById('harga').innerText = 'Harga: Rp ' + hargaFinal.toLocaleString('id-ID');
+    document.getElementById('jarakInfo').innerText = 'Jarak: ' + jarakKm.toFixed(2) + ' Km • ' + kendaraan;
+  }catch(e){
+    document.getElementById('harga').innerText = 'Harga: Gagal hitung jarak, geser pin lagi';
+  }
+}
+markerJemput.on('dragend', hitungHarga);
+markerTujuan.on('dragend', hitungHarga);
+hitungHarga();
+
+async function pesan(){
+  let nama = document.getElementById('nama').value;
+  let nohp = document.getElementById('nohp').value;
+  let tujuan = document.getElementById('tujuan').value;
+  if(!nama || !nohp){ alert('Isi nama dan No HP dulu bang'); return; }
+  let j = markerJemput.getLatLng();
+  let t = markerTujuan.getLatLng();
+  // Backend cuma cari driver terdekat, bukan ditahan admin
+  let res = await fetch('https://kamojek-backend-production.up.railway.app/api/order', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ nama, nohp, tujuan, kendaraan, harga: hargaFinal, jarakKm, jemput:{lat:j.lat, lng:j.lng}, antar:{lat:t.lat, lng:t.lng} })
+  });
+  let data = await res.json();
+  alert('Order dikirim ke driver terdekat! ' + (data.message || 'Tunggu driver terima ya'));
+}
+
+async function kirimHubungi(){
+  let nama = document.getElementById('hNama').value;
+  let pesan = document.getElementById('hPesan').value;
+  await fetch('https://kamojek-backend-production.up.railway.app/api/hubungi', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, pesan})});
+  alert('Pesan terkirim! Nanti kami balas dari aplikasi.');
+  backHome();
+}
+async function daftarMitra(){
+  let nama = document.getElementById('mNama').value;
+  let nohp = document.getElementById('mHp').value;
+  let kendaraan = document.getElementById('mKendaraan').value;
+  let plat = document.getElementById('mPlat').value;
+  await fetch('https://kamojek-backend-production.up.railway.app/api/mitra', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, nohp, kendaraan, plat})});
+  alert('Pendaftaran mitra terkirim! Tunggu verifikasi.');
+  backHome();
+}
+</script>
+</body>
+</html>
