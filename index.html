@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -28,9 +27,7 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 </style>
 </head>
 <body>
-
 <header><b>KamOj</b><button id="burger" onclick="toggleMenu()">☰</button></header>
-
 <div id="menu">
 <a href="#" onclick="showPage('tentang')">Tentang KamOj</a>
 <a href="#" onclick="showPage('visi')">Visi Misi</a>
@@ -38,8 +35,6 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 <a href="#" onclick="showPage('mitra')">Daftar Mitra</a>
 <button onclick="toggleMenu()">Tutup</button>
 </div>
-
-<!-- HALAMAN UTAMA / PEMESANAN -->
 <div id="home">
 <div id="map"></div>
 <div class="box">
@@ -58,35 +53,23 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 <p style="text-align:center;font-size:12px;color:#888;margin-top:8px">Order langsung ke driver terdekat dari titik jemput kamu</p>
 </div>
 </div>
-
-<!-- TENTANG -->
 <div id="tentang" class="page"><h2>Tentang KamOj</h2><p>KamOj adalah ojek lokal Kamora, Papua. Dibuat untuk warga Kamora biar pesan ojek lebih cepat, harga jelas, dan driver-nya orang Kamora sendiri.</p><button onclick="backHome()">Kembali</button></div>
 <div id="visi" class="page"><h2>Visi Misi</h2><p><b>Visi:</b> Jadi transportasi andalan warga Kamora yang cepat, aman, dan terjangkau.</p><br><p><b>Misi:</b><br>1. Harga jelas sesuai jarak<br>2. Driver terdekat yang melayani<br>3. Warga Kamora saling bantu lewat KamOj</p><button onclick="backHome()">Kembali</button></div>
 <div id="hubungi" class="page"><h2>Hubungi Kami</h2><input id="hNama" placeholder="Nama"><textarea id="hPesan" placeholder="Tulis pesan kamu..."></textarea><button id="pesan" onclick="kirimHubungi()">Kirim Pesan</button><br><br><button onclick="backHome()">Kembali</button></div>
 <div id="mitra" class="page"><h2>Daftar Mitra</h2><input id="mNama" placeholder="Nama Lengkap"><input id="mHp" placeholder="No HP"><select id="mKendaraan"><option value="Motor">Motor</option><option value="Mobil">Mobil</option></select><input id="mPlat" placeholder="Plat Nomor"><button id="pesan" onclick="daftarMitra()">Daftar Jadi Mitra</button><br><br><button onclick="backHome()">Kembali</button></div>
-
 <script>
+const API = 'https://kamoj-backend.jasadesainerkamoj.workers.dev';
 let map = L.map('map').setView([-4.2, 136.8], 14);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
 let markerJemput = L.marker([-4.2, 136.8], {draggable:true}).addTo(map).bindPopup("Titik Jemput");
 let markerTujuan = L.marker([-4.19, 136.81], {draggable:true}).addTo(map).bindPopup("Titik Tujuan");
-
 let kendaraan = 'Motor';
 let hargaFinal = 0;
 let jarakKm = 0;
-
 function toggleMenu(){ let m=document.getElementById('menu'); m.style.display = m.style.display=='block' ? 'none' : 'block'; }
 function showPage(id){ toggleMenu(); document.getElementById('home').style.display='none'; document.querySelectorAll('.page').forEach(p=>p.style.display='none'); document.getElementById(id).style.display='block'; }
 function backHome(){ document.querySelectorAll('.page').forEach(p=>p.style.display='none'); document.getElementById('home').style.display='block'; }
-
-function setL(k, el){
-  kendaraan = k;
-  document.getElementById('btnMotor').classList.remove('active');
-  document.getElementById('btnMobil').classList.remove('active');
-  el.classList.add('active');
-  hitungHarga();
-}
-
+function setL(k, el){ kendaraan = k; document.getElementById('btnMotor').classList.remove('active'); document.getElementById('btnMobil').classList.remove('active'); el.classList.add('active'); hitungHarga(); }
 async function hitungHarga(){
   let j = markerJemput.getLatLng();
   let t = markerTujuan.getLatLng();
@@ -101,14 +84,11 @@ async function hitungHarga(){
     hargaFinal = Math.round(dasar + (jarakKm * perKm));
     document.getElementById('harga').innerText = 'Harga: Rp ' + hargaFinal.toLocaleString('id-ID');
     document.getElementById('jarakInfo').innerText = 'Jarak: ' + jarakKm.toFixed(2) + ' Km • ' + kendaraan;
-  }catch(e){
-    document.getElementById('harga').innerText = 'Harga: Gagal hitung jarak, geser pin lagi';
-  }
+  }catch(e){ document.getElementById('harga').innerText = 'Harga: Gagal hitung jarak, geser pin lagi'; }
 }
 markerJemput.on('dragend', hitungHarga);
 markerTujuan.on('dragend', hitungHarga);
 hitungHarga();
-
 async function pesan(){
   let nama = document.getElementById('nama').value;
   let nohp = document.getElementById('nohp').value;
@@ -116,30 +96,29 @@ async function pesan(){
   if(!nama || !nohp){ alert('Isi nama dan No HP dulu bang'); return; }
   let j = markerJemput.getLatLng();
   let t = markerTujuan.getLatLng();
-  // Backend cuma cari driver terdekat, bukan ditahan admin
-  let res = await fetch('https://kamojek-backend-production.up.railway.app/api/order', {
-    method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ nama, nohp, tujuan, kendaraan, harga: hargaFinal, jarakKm, jemput:{lat:j.lat, lng:j.lng}, antar:{lat:t.lat, lng:t.lng} })
-  });
-  let data = await res.json();
-  alert('Order dikirim ke driver terdekat! ' + (data.message || 'Tunggu driver terima ya'));
+  try{
+    let res = await fetch(API + '/api/order', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ nama, nohp, tujuan, kendaraan, harga: hargaFinal, jarakKm, jemput:{lat:j.lat, lng:j.lng}, antar:{lat:t.lat, lng:t.lng} })
+    });
+    let text = await res.text();
+    if(!res.ok){ alert('Backend nolak! Kode: ' + res.status + ' Isi: ' + text); return; }
+    alert('Order dikirim ke driver terdekat! ' + text);
+  }catch(e){ alert('Gagal konek ke backend Cloudflare: ' + e.message); }
 }
-
 async function kirimHubungi(){
   let nama = document.getElementById('hNama').value;
   let pesan = document.getElementById('hPesan').value;
-  await fetch('https://kamojek-backend-production.up.railway.app/api/hubungi', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, pesan})});
-  alert('Pesan terkirim! Nanti kami balas dari aplikasi.');
-  backHome();
+  await fetch(API + '/api/hubungi', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, pesan})});
+  alert('Pesan terkirim! Nanti kami balas dari aplikasi.'); backHome();
 }
 async function daftarMitra(){
   let nama = document.getElementById('mNama').value;
   let nohp = document.getElementById('mHp').value;
   let kendaraan = document.getElementById('mKendaraan').value;
   let plat = document.getElementById('mPlat').value;
-  await fetch('https://kamojek-backend-production.up.railway.app/api/mitra', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, nohp, kendaraan, plat})});
-  alert('Pendaftaran mitra terkirim! Tunggu verifikasi.');
-  backHome();
+  await fetch(API + '/api/mitra', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, nohp, kendaraan, plat})});
+  alert('Pendaftaran mitra terkirim! Tunggu verifikasi.'); backHome();
 }
 </script>
 </body>
