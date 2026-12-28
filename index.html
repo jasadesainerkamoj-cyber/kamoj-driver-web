@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -50,7 +51,6 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 <div id="harga">Harga: -</div>
 <div id="jarakInfo" style="text-align:center;font-size:13px;color:#666"></div>
 <button id="pesan" onclick="pesan()">PESAN SEKARANG</button>
-<p id="status" style="text-align:center;font-size:13px;color:red;margin-top:8px"></p>
 <p style="text-align:center;font-size:12px;color:#888;margin-top:8px">Order langsung ke driver terdekat dari titik jemput kamu</p>
 </div>
 </div>
@@ -96,18 +96,14 @@ async function pesan(){
   let nama = document.getElementById('nama').value;
   let nohp = document.getElementById('nohp').value;
   let tujuan = document.getElementById('tujuan').value;
-  document.getElementById('status').innerText = '';
-  if(!nama || !nohp){ alert('Isi nama dan No HP dulu bang'); return; }
+  if(!nama || !nohp){ alert('Isi nama dan No HP dulu ya'); return; }
   let j = markerJemput.getLatLng();
   let t = markerTujuan.getLatLng();
-  document.getElementById('status').innerText = 'Mengirim ke Cloudflare...';
   try{
     let res = await fetch(API + '/api/order', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ nama, nohp, tujuan, kendaraan, harga: hargaFinal, jarakKm, jemput:{lat:j.lat, lng:j.lng}, antar:{lat:t.lat, lng:t.lng} })});
-    let text = await res.text();
-    document.getElementById('status').innerText = 'Balasan backend: ' + res.status + ' - ' + text;
-    if(!res.ok){ alert('GAGAL. Kode: ' + res.status + ' Isi: ' + text); return; }
-    alert('BERHASIL! Order terkirim: ' + text);
-  }catch(e){ document.getElementById('status').innerText = 'GAGAL KONEK: ' + e.message; alert('Gagal konek: ' + e.message); }
+    if(!res.ok){ alert('Maaf, gagal kirim. Coba lagi ya.'); return; }
+    alert('Order terkirim! Driver terdekat akan hubungi kamu.');
+  }catch(e){ alert('Maaf, jaringan bermasalah. Coba lagi ya.'); }
 }
 async function kirimHubungi(){ let nama=document.getElementById('hNama').value; let pesan=document.getElementById('hPesan').value; await fetch(API + '/api/hubungi', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, pesan})}); alert('Pesan terkirim!'); backHome(); }
 async function daftarMitra(){ let nama=document.getElementById('mNama').value; let nohp=document.getElementById('mHp').value; let kendaraan=document.getElementById('mKendaraan').value; let plat=document.getElementById('mPlat').value; await fetch(API + '/api/mitra', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, nohp, kendaraan, plat})}); alert('Pendaftaran mitra terkirim!'); backHome(); }
