@@ -50,6 +50,7 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 <div id="harga">Harga: -</div>
 <div id="jarakInfo" style="text-align:center;font-size:13px;color:#666"></div>
 <button id="pesan" onclick="pesan()">PESAN SEKARANG</button>
+<p id="status" style="text-align:center;font-size:13px;color:red;margin-top:8px"></p>
 <p style="text-align:center;font-size:12px;color:#888;margin-top:8px">Order langsung ke driver terdekat dari titik jemput kamu</p>
 </div>
 </div>
@@ -70,56 +71,46 @@ function toggleMenu(){ let m=document.getElementById('menu'); m.style.display = 
 function showPage(id){ toggleMenu(); document.getElementById('home').style.display='none'; document.querySelectorAll('.page').forEach(p=>p.style.display='none'); document.getElementById(id).style.display='block'; }
 function backHome(){ document.querySelectorAll('.page').forEach(p=>p.style.display='none'); document.getElementById('home').style.display='block'; }
 function setL(k, el){ kendaraan = k; document.getElementById('btnMotor').classList.remove('active'); document.getElementById('btnMobil').classList.remove('active'); el.classList.add('active'); hitungHarga(); }
-async function hitungHarga(){
+function hitungHarga(){
   let j = markerJemput.getLatLng();
   let t = markerTujuan.getLatLng();
-  try{
-    let url = `https://router.project-osrm.org/route/v1/driving/${j.lng},${j.lat};${t.lng},${t.lat}?overview=false`;
-    let res = await fetch(url);
-    let data = await res.json();
-    let meter = data.routes[0].distance;
-    jarakKm = meter / 1000;
-    let dasar = kendaraan === 'Motor' ? 5000 : 10000;
-    let perKm = kendaraan === 'Motor' ? 2500 : 5000;
-    hargaFinal = Math.round(dasar + (jarakKm * perKm));
-    document.getElementById('harga').innerText = 'Harga: Rp ' + hargaFinal.toLocaleString('id-ID');
-    document.getElementById('jarakInfo').innerText = 'Jarak: ' + jarakKm.toFixed(2) + ' Km • ' + kendaraan;
-  }catch(e){ document.getElementById('harga').innerText = 'Harga: Gagal hitung jarak, geser pin lagi'; }
+  let R = 6371;
+  let dLat = (t.lat - j.lat) * Math.PI / 180;
+  let dLng = (t.lng - j.lng) * Math.PI / 180;
+  let a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(j.lat*Math.PI/180)*Math.cos(t.lat*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
+  let c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  jarakKm = R * c;
+  if(jarakKm < 0.5) jarakKm = 0.5;
+  let dasar = kendaraan === 'Motor' ? 5000 : 10000;
+  let perKm = kendaraan === 'Motor' ? 2500 : 5000;
+  hargaFinal = Math.round(dasar + (jarakKm * perKm));
+  document.getElementById('harga').innerText = 'Harga: Rp ' + hargaFinal.toLocaleString('id-ID');
+  document.getElementById('jarakInfo').innerText = 'Jarak: ' + jarakKm.toFixed(2) + ' Km - ' + kendaraan;
 }
+markerJemput.on('drag', hitungHarga);
 markerJemput.on('dragend', hitungHarga);
+markerTujuan.on('drag', hitungHarga);
 markerTujuan.on('dragend', hitungHarga);
 hitungHarga();
 async function pesan(){
   let nama = document.getElementById('nama').value;
   let nohp = document.getElementById('nohp').value;
   let tujuan = document.getElementById('tujuan').value;
+  document.getElementById('status').innerText = '';
   if(!nama || !nohp){ alert('Isi nama dan No HP dulu bang'); return; }
   let j = markerJemput.getLatLng();
   let t = markerTujuan.getLatLng();
+  document.getElementById('status').innerText = 'Mengirim ke Cloudflare...';
   try{
-    let res = await fetch(API + '/api/order', {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ nama, nohp, tujuan, kendaraan, harga: hargaFinal, jarakKm, jemput:{lat:j.lat, lng:j.lng}, antar:{lat:t.lat, lng:t.lng} })
-    });
+    let res = await fetch(API + '/api/order', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ nama, nohp, tujuan, kendaraan, harga: hargaFinal, jarakKm, jemput:{lat:j.lat, lng:j.lng}, antar:{lat:t.lat, lng:t.lng} })});
     let text = await res.text();
-    if(!res.ok){ alert('Backend nolak! Kode: ' + res.status + ' Isi: ' + text); return; }
-    alert('Order dikirim ke driver terdekat! ' + text);
-  }catch(e){ alert('Gagal konek ke backend Cloudflare: ' + e.message); }
+    document.getElementById('status').innerText = 'Balasan backend: ' + res.status + ' - ' + text;
+    if(!res.ok){ alert('GAGAL. Kode: ' + res.status + ' Isi: ' + text); return; }
+    alert('BERHASIL! Order terkirim: ' + text);
+  }catch(e){ document.getElementById('status').innerText = 'GAGAL KONEK: ' + e.message; alert('Gagal konek: ' + e.message); }
 }
-async function kirimHubungi(){
-  let nama = document.getElementById('hNama').value;
-  let pesan = document.getElementById('hPesan').value;
-  await fetch(API + '/api/hubungi', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, pesan})});
-  alert('Pesan terkirim! Nanti kami balas dari aplikasi.'); backHome();
-}
-async function daftarMitra(){
-  let nama = document.getElementById('mNama').value;
-  let nohp = document.getElementById('mHp').value;
-  let kendaraan = document.getElementById('mKendaraan').value;
-  let plat = document.getElementById('mPlat').value;
-  await fetch(API + '/api/mitra', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, nohp, kendaraan, plat})});
-  alert('Pendaftaran mitra terkirim! Tunggu verifikasi.'); backHome();
-}
+async function kirimHubungi(){ let nama=document.getElementById('hNama').value; let pesan=document.getElementById('hPesan').value; await fetch(API + '/api/hubungi', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, pesan})}); alert('Pesan terkirim!'); backHome(); }
+async function daftarMitra(){ let nama=document.getElementById('mNama').value; let nohp=document.getElementById('mHp').value; let kendaraan=document.getElementById('mKendaraan').value; let plat=document.getElementById('mPlat').value; await fetch(API + '/api/mitra', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, nohp, kendaraan, plat})}); alert('Pendaftaran mitra terkirim!'); backHome(); }
 </script>
 </body>
 </html>
