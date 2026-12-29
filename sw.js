@@ -1,5 +1,5 @@
 // sw.js - PWA KamOj versi simpel buat Android Studio
-const CACHE = 'kamoj-v1';
+const CACHE = 'kamoj-v2';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
