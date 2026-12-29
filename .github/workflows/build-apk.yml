@@ -27,14 +27,49 @@ jobs:
           printf '%s' '{"appId":"com.kamojek.driver","appName":"KamOjek","webDir":"www","server":{"url":"https://jasadesainerkamoj-cyber.github.io/kamoj-driver-web/","cleartext":false}}' > capacitor.config.json
           rm -rf android
           npx cap add android
-          printf '%s\n' 'KamOjek Android Studio' 'Buka folder android di Android Studio, tunggu Gradle sync, lalu Run atau Build APK.' 'Web live: https://jasadesainerkamoj-cyber.github.io/kamoj-driver-web/' > BACA-ANDROID-STUDIO.txt
-          zip -r KamOjek-AndroidStudio.zip android capacitor.config.json www BACA-ANDROID-STUDIO.txt -x 'android/app/build/*' 'android/build/*' 'android/.gradle/*'
+      - name: Buat icon APK KamOjek
+        run: |
+          pip install --quiet pillow
+          cat > /tmp/icon.py <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          import os
+          NAVY=(10,31,68,255); YELLOW=(255,196,0,255); WHITE=(255,255,255,255)
+          def font(size):
+              for p in ['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf','/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf']:
+                  if os.path.exists(p): return ImageFont.truetype(p,size)
+              return ImageFont.load_default()
+          def draw_icon(s, transparent=False):
+              img=Image.new('RGBA',(s,s),(0,0,0,0) if transparent else NAVY)
+              d=ImageDraw.Draw(img)
+              if not transparent:
+                  d.rounded_rectangle([s*0.04,s*0.04,s*0.96,s*0.96],radius=s*0.22,fill=NAVY,outline=YELLOW,width=max(2,int(s*0.035)))
+              d.ellipse([s*0.18,s*0.14,s*0.82,s*0.78],fill=YELLOW)
+              d.text((s*0.5,s*0.47),'K',font=font(int(s*0.46)),fill=NAVY,anchor='mm')
+              d.rounded_rectangle([s*0.22,s*0.80,s*0.78,s*0.92],radius=s*0.06,fill=YELLOW if transparent else NAVY)
+              d.text((s*0.5,s*0.86),'KamOjek',font=font(int(s*0.085)),fill=NAVY if transparent else YELLOW,anchor='mm')
+              return img
+          os.makedirs('resources',exist_ok=True)
+          draw_icon(1024).save('resources/icon.png')
+          draw_icon(512).save('icon-512.png')
+          sizes={'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}
+          fg={'mdpi':108,'hdpi':162,'xhdpi':216,'xxhdpi':324,'xxxhdpi':432}
+          base='android/app/src/main/res'
+          for name,s in sizes.items():
+              folder=os.path.join(base,'mipmap-'+name); os.makedirs(folder,exist_ok=True)
+              draw_icon(s).save(os.path.join(folder,'ic_launcher.png'))
+              draw_icon(s).save(os.path.join(folder,'ic_launcher_round.png'))
+              draw_icon(fg[name],transparent=True).save(os.path.join(folder,'ic_launcher_foreground.png'))
+          print('Icon KamOjek dibuat semua ukuran')
+          PY
+          python3 /tmp/icon.py
+          printf '%s\n' 'KamOjek Android Studio' 'Buka folder android di Android Studio, tunggu Gradle sync, lalu Run atau Build APK.' 'Icon APK navy-kuning ada di android/app/src/main/res/mipmap-* dan resources/icon.png' 'Web live: https://jasadesainerkamoj-cyber.github.io/kamoj-driver-web/' > BACA-ANDROID-STUDIO.txt
+          zip -r KamOjek-AndroidStudio.zip android capacitor.config.json www resources BACA-ANDROID-STUDIO.txt -x 'android/app/build/*' 'android/build/*' 'android/.gradle/*'
       - name: Commit proyek Android Studio ke repo
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add android www capacitor.config.json BACA-ANDROID-STUDIO.txt
-          git diff --cached --quiet || git commit -m 'feat: proyek Android Studio KamOjek'
+          git add android www resources icon-512.png capacitor.config.json BACA-ANDROID-STUDIO.txt
+          git diff --cached --quiet || git commit -m 'feat: proyek Android Studio + icon APK KamOjek'
           git push
       - name: Build APK debug
         run: |
@@ -53,4 +88,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete apk-latest --yes --cleanup-tag || true
-          gh release create apk-latest KamOjek.apk KamOjek-AndroidStudio.zip --title 'KamOjek APK + Android Studio' --notes 'KamOjek.apk siap install. Folder android di repo bisa langsung dibuka di Android Studio. Zip juga tersedia.'
+          gh release create apk-latest KamOjek.apk KamOjek-AndroidStudio.zip --title 'KamOjek APK + Android Studio' --notes 'KamOjek.apk siap install dengan icon navy-kuning. Folder android di repo bisa langsung dibuka di Android Studio.'
