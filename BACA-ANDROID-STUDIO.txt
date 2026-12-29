@@ -1,3 +1,4 @@
 KamOjek Android Studio
 Buka folder android di Android Studio, tunggu Gradle sync, lalu Run atau Build APK.
+Icon APK navy-kuning ada di android/app/src/main/res/mipmap-* dan resources/icon.png
 Web live: https://jasadesainerkamoj-cyber.github.io/kamoj-driver-web/
