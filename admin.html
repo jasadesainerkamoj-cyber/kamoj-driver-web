@@ -4,119 +4,88 @@
 <body class="bg-zinc-950 text-white">
 <div class="max-w-md mx-auto p-4">
 <h1 class="text-3xl font-black text-yellow-400">KamOjek ADMIN</h1>
-<p class="text-zinc-400 text-sm">Bos KamOjek - Atur semua dari sini</p>
+<p class="text-zinc-400 text-sm">Kakak yang atur semua dari sini</p>
 
-<!-- LOGIN ADMIN -->
 <div id="loginBox" class="bg-zinc-900 p-4 rounded-xl mt-4">
-<p class="font-bold">Login Admin</p>
-<input id="pin" type="password" placeholder="PIN Admin" class="w-full p-3 rounded-xl bg-zinc-800 mt-2 outline-none">
+<input id="pin" type="password" placeholder="PIN Admin" class="w-full p-3 rounded-xl bg-zinc-800 outline-none">
 <button onclick="login()" class="w-full bg-yellow-400 text-black p-3 rounded-xl font-bold mt-2">MASUK</button>
-<p class="text-xs text-zinc-500 mt-2">PIN awal: 123456 - nanti ganti di kode</p>
+<p class="text-xs text-zinc-500 mt-2">PIN awal: 123456</p>
 </div>
 
-<!-- ISI ADMIN -->
 <div id="adminBox" class="hidden">
-<!-- DASHBOARD -->
 <div class="grid grid-cols-2 gap-2 mt-4">
 <div class="bg-zinc-900 p-3 rounded-xl"><p class="text-xs text-zinc-400">Order Hari Ini</p><p id="totalOrder" class="text-2xl font-black">0</p></div>
-<div class="bg-zinc-900 p-3 rounded-xl"><p class="text-xs text-zinc-400">Saldo Semua Driver</p><p id="totalSaldo" class="text-2xl font-black text-green-400">Rp 0</p></div>
-<div class="bg-red-900/40 p-3 rounded-xl"><p class="text-xs">Deposit Menunggu</p><p id="totalDepo" class="text-2xl font-black text-red-400">0</p></div>
-<div class="bg-blue-900/40 p-3 rounded-xl"><p class="text-xs">WD Menunggu</p><p id="totalWD" class="text-2xl font-black text-blue-400">0</p></div>
+<div class="bg-zinc-900 p-3 rounded-xl"><p class="text-xs text-zinc-400">Driver Menunggu ACC</p><p id="totalPending" class="text-2xl font-black text-red-400">0</p></div>
 </div>
 
-<!-- TOMBOL TAB -->
 <div class="flex gap-2 mt-4 overflow-x-auto">
 <button onclick="showTab('order')" class="bg-yellow-400 text-black px-3 py-2 rounded-full text-sm font-bold shrink-0">Order</button>
-<button onclick="showTab('deposit')" class="bg-zinc-800 px-3 py-2 rounded-full text-sm shrink-0">Deposit</button>
-<button onclick="showTab('wd')" class="bg-zinc-800 px-3 py-2 rounded-full text-sm shrink-0">WD</button>
 <button onclick="showTab('driver')" class="bg-zinc-800 px-3 py-2 rounded-full text-sm shrink-0">Driver</button>
 <button onclick="showTab('pelanggan')" class="bg-zinc-800 px-3 py-2 rounded-full text-sm shrink-0">Pelanggan</button>
-<button onclick="showTab('tarif')" class="bg-zinc-800 px-3 py-2 rounded-full text-sm shrink-0">Tarif</button>
+<button onclick="showTab('saldo')" class="bg-zinc-800 px-3 py-2 rounded-full text-sm shrink-0">Saldo</button>
 </div>
 
-<!-- TAB ORDER -->
-<div id="tab-order" class="tab mt-4">
-<h2 class="font-bold">Semua Order</h2>
-<div id="listOrder" class="space-y-2 mt-2"></div>
-</div>
+<div id="tab-order" class="tab mt-4"><h2 class="font-bold">Semua Order</h2><div id="listOrder" class="space-y-2 mt-2"></div></div>
 
-<!-- TAB DEPOSIT -->
-<div id="tab-deposit" class="tab mt-4 hidden">
-<h2 class="font-bold">Deposit Menunggu ACC</h2>
-<p class="text-xs text-zinc-400">Driver transfer ke SeaBank kakak, upload bukti di APK. Kakak cek di SeaBank, kalau masuk pencet ACC.</p>
-<div id="listDepo" class="space-y-2 mt-2"></div>
-</div>
-
-<!-- TAB WD -->
-<div id="tab-wd" class="tab mt-4 hidden">
-<h2 class="font-bold">WD Menunggu Transfer</h2>
-<div id="listWD" class="space-y-2 mt-2"></div>
-</div>
-
-<!-- TAB DRIVER -->
 <div id="tab-driver" class="tab mt-4 hidden">
-<h2 class="font-bold">Daftar Driver</h2>
+<h2 class="font-bold">Driver - Menunggu ACC</h2>
+<p class="text-xs text-zinc-400">Ini yang daftar dari halaman Pelanggan. Kakak ACC di sini.</p>
 <div id="listDriver" class="space-y-2 mt-2"></div>
+<h2 class="font-bold mt-4 text-green-400">Driver Aktif</h2>
+<div id="listDriverAktif" class="space-y-2 mt-2"></div>
 </div>
 
-<!-- TAB PELANGGAN -->
-<div id="tab-pelanggan" class="tab mt-4 hidden">
-<h2 class="font-bold">Daftar Pelanggan</h2>
-<div id="listPelanggan" class="space-y-2 mt-2"></div>
-</div>
-
-<!-- TAB TARIF -->
-<div id="tab-tarif" class="tab mt-4 hidden">
-<div class="bg-zinc-900 p-4 rounded-xl">
-<h2 class="font-bold">Setting Tarif</h2>
-<label class="text-xs">Tarif Dasar</label>
-<input id="tarifDasar" value="5000" class="w-full p-3 rounded-xl bg-zinc-800 mt-1">
-<label class="text-xs">Per KM</label>
-<input id="tarifKm" value="3000" class="w-full p-3 rounded-xl bg-zinc-800 mt-1">
-<button onclick="simpanTarif()" class="w-full bg-yellow-400 text-black p-3 rounded-xl font-bold mt-3">SIMPAN TARIF</button>
-<p class="text-xs text-zinc-400 mt-2">Contoh: Jarak 3 KM = 5000 + (3 x 3000) = Rp 14.000</p>
-</div>
-</div>
-
+<div id="tab-pelanggan" class="tab mt-4 hidden"><h2 class="font-bold">Daftar Pelanggan</h2><div id="listPelanggan" class="space-y-2 mt-2"></div></div>
+<div id="tab-saldo" class="tab mt-4 hidden"><h2 class="font-bold">Saldo / Deposit / WD</h2><div id="listSaldo" class="space-y-2 mt-2"></div></div>
 </div>
 </div>
 
 <script>
-const API = 'https://kamoj-backend.jasadesainerkamoj.workers.dev';
-function login(){
-  if(document.getElementById('pin').value==='123456'){
-    document.getElementById('loginBox').classList.add('hidden');
-    document.getElementById('adminBox').classList.remove('hidden');
-    loadAll();
-  } else alert('PIN salah! PIN awal 123456');
+const API='https://kamoj-backend.jasadesainerkamoj.workers.dev';
+function login(){ if(document.getElementById('pin').value==='123456'){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden'); loadAll(); } else alert('PIN salah'); }
+function showTab(n){ document.querySelectorAll('.tab').forEach(e=>e.classList.add('hidden')); document.getElementById('tab-'+n).classList.remove('hidden'); }
+
+// DATA CONTOH - buat tes tombol ACC, nanti nyambung backend
+// Kalau mau tes sekarang: ganti [] jadi data contoh di bawah
+let pendingDriver = JSON.parse(localStorage.getItem('pendingDriver')||'[{"nama":"Budi","hp":"081212345678","plat":"PA 1234 XX","motor":"Beat Hitam"}]');
+let aktifDriver = JSON.parse(localStorage.getItem('aktifDriver')||'[]');
+
+function renderDriver(){
+  document.getElementById('totalPending').innerText = pendingDriver.length;
+  document.getElementById('listDriver').innerHTML = pendingDriver.length===0 ? '<p class="text-zinc-500 text-sm">Belum ada pendaftar baru.</p>' : pendingDriver.map((d,i)=>`
+    <div class="bg-zinc-900 p-3 rounded-xl text-sm">
+      <b>${d.nama}</b><br>HP: ${d.hp}<br>Plat: ${d.plat} - ${d.motor}
+      <div class="flex gap-2 mt-2">
+        <button onclick="accDriver(${i})" class="flex-1 bg-green-500 text-black p-2 rounded-xl font-bold">✅ ACC</button>
+        <button onclick="tolakDriver(${i})" class="flex-1 bg-red-600 p-2 rounded-xl font-bold">❌ TOLAK</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('listDriverAktif').innerHTML = aktifDriver.length===0 ? '<p class="text-zinc-500 text-sm">Belum ada driver aktif.</p>' : aktifDriver.map(d=>`
+    <div class="bg-zinc-900 p-3 rounded-xl text-sm"><b>${d.nama}</b> - ${d.plat}<br><span class="text-green-400 text-xs">● AKTIF - Bisa terima order</span></div>`).join('');
 }
-function showTab(n){
-  document.querySelectorAll('.tab').forEach(e=>e.classList.add('hidden'));
-  document.getElementById('tab-'+n).classList.remove('hidden');
+function accDriver(i){
+  let d = pendingDriver[i];
+  aktifDriver.push(d); pendingDriver.splice(i,1);
+  localStorage.setItem('pendingDriver',JSON.stringify(pendingDriver));
+  localStorage.setItem('aktifDriver',JSON.stringify(aktifDriver));
+  alert('Driver '+d.nama+' sudah di-ACC! Sekarang dia driver aktif.');
+  renderDriver();
 }
-function simpanTarif(){
-  localStorage.setItem('tarifDasar', document.getElementById('tarifDasar').value);
-  localStorage.setItem('tarifKm', document.getElementById('tarifKm').value);
-  alert('Tarif tersimpan!');
+function tolakDriver(i){
+  alert('Driver '+pendingDriver[i].nama+' ditolak.');
+  pendingDriver.splice(i,1);
+  localStorage.setItem('pendingDriver',JSON.stringify(pendingDriver));
+  renderDriver();
 }
 async function loadAll(){
+  renderDriver();
   try{
-    const r = await fetch(API+'/api/orders'); const d = await r.json();
-    const orders = d.orders || d || [];
-    document.getElementById('totalOrder').innerText = orders.length;
-    document.getElementById('listOrder').innerHTML = orders.slice().reverse().map(o=>`
-      <div class="bg-zinc-900 p-3 rounded-xl text-sm">
-      <b>${o.dari||'-'} → ${o.ke||'-'}</b><br>
-      Penumpang: ${o.nama||o.nohp||'-'} | Driver: ${o.driver||'Belum ada'}<br>
-      Tarif: Rp ${o.tarif||'-'} | Status: <b class="text-yellow-400">${o.status||'menunggu'}</b>
-      </div>`).join('') || '<p class="text-zinc-500 text-sm">Belum ada order</p>';
-
-    // Contoh data Deposit & WD - nanti nyambung ke /api/deposit & /api/wd di backend
-    document.getElementById('listDepo').innerHTML = '<p class="text-zinc-500 text-sm">Belum ada deposit menunggu. Kalau driver upload bukti, muncul di sini + foto buktinya.</p>';
-    document.getElementById('listWD').innerHTML = '<p class="text-zinc-500 text-sm">Belum ada WD menunggu.</p>';
-    document.getElementById('listDriver').innerHTML = '<p class="text-zinc-500 text-sm">Driver muncul otomatis dari yang pernah ambil order.</p>';
-    document.getElementById('listPelanggan').innerHTML = '<p class="text-zinc-500 text-sm">Pelanggan muncul otomatis dari yang pernah pesan.</p>';
-  }catch(e){ alert('Backend belum nyambung, cek URL API di kode'); }
+    const r=await fetch(API+'/api/orders'); const d=await r.json(); const orders=d.orders||d||[];
+    document.getElementById('totalOrder').innerText=orders.length;
+    document.getElementById('listOrder').innerHTML=orders.slice().reverse().map(o=>`<div class="bg-zinc-900 p-3 rounded-xl text-sm"><b>${o.dari||'-'} → ${o.ke||'-'}</b><br>Penumpang: ${o.nama||o.nohp||'-'} | Driver: ${o.driver||'Belum ada'}<br>Tarif: Rp ${o.tarif||'-'} | <b class="text-yellow-400">${o.status||'menunggu'}</b></div>`).join('')||'<p class="text-zinc-500 text-sm">Belum ada order</p>';
+  }catch(e){ document.getElementById('listOrder').innerHTML='<p class="text-zinc-500 text-sm">Belum ada order / backend belum nyambung</p>'; }
+  document.getElementById('listPelanggan').innerHTML='<p class="text-zinc-500 text-sm">Pelanggan muncul otomatis dari yang pernah pesan.</p>';
+  document.getElementById('listSaldo').innerHTML='<p class="text-zinc-500 text-sm">Deposit / WD muncul di sini, kakak ACC biar saldo nambah otomatis.</p>';
 }
 </script>
 </body></html>
