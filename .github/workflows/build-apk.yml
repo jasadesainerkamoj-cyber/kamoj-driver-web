@@ -48,7 +48,7 @@ jobs:
               d.rounded_rectangle([s*0.22,s*0.80,s*0.78,s*0.92],radius=s*0.06,fill=YELLOW if transparent else NAVY)
               d.text((s*0.5,s*0.86),'KamOjek',font=font(int(s*0.085)),fill=NAVY if transparent else YELLOW,anchor='mm')
               return img
-          os.makedirs('resources',exist_ok=True)
+          logo=Image.open('WhatsApp_Image_2026-12-29_at_09.01.15.jpeg').convert('RGBA'); sisi=min(logo.size); logo=logo.crop(((logo.width-sisi)//2,(logo.height-sisi)//2,(logo.width+sisi)//2,(logo.height+sisi)//2)); draw_icon=lambda s,transparent=False: logo.resize((s,s)); os.makedirs('resources',exist_ok=True)
           draw_icon(1024).save('resources/icon.png')
           draw_icon(512).save('icon-512.png')
           sizes={'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}
