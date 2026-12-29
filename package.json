@@ -1,0 +1,1 @@
+{"name":"kamoj-driver-web","version":"1.0.0","private":true,"description":"Web untuk KamOj Driver dengan 3 kartu driver dan nomor WhatsApp","scripts":{"dev":"wrangler dev","deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
