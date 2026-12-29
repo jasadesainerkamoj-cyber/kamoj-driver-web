@@ -21,10 +21,10 @@ jobs:
       - name: Siapkan Capacitor Android Studio
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/splash-screen @capacitor/status-bar
           mkdir -p www
           printf '<!doctype html><meta http-equiv="refresh" content="0;url=https://jasadesainerkamoj-cyber.github.io/kamoj-driver-web/">' > www/index.html
-          printf '%s' '{"appId":"com.kamojek.driver","appName":"KamOjek","webDir":"www","server":{"url":"https://jasadesainerkamoj-cyber.github.io/kamoj-driver-web/","cleartext":false}}' > capacitor.config.json
+          printf '%s' '{"appId":"com.kamojek.driver","appName":"KamOjek","webDir":"www","server":{"url":"https://jasadesainerkamoj-cyber.github.io/kamoj-driver-web/","cleartext":false},"plugins":{"SplashScreen":{"launchShowDuration":1800,"backgroundColor":"#0a1f44","showSpinner":false},"StatusBar":{"style":"DARK","backgroundColor":"#0a1f44"}}}' > capacitor.config.json
           rm -rf android
           npx cap add android
       - name: Buat icon APK KamOjek
