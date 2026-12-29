@@ -1,1 +1,1 @@
-{"appId":"com.kamojek.driver","appName":"KamOjek","webDir":"www","server":{"url":"https://jasadesainerkamoj-cyber.github.io/kamoj-driver-web/","cleartext":false}}
+{"appId":"com.kamojek.driver","appName":"KamOjek","webDir":"www","server":{"url":"https://jasadesainerkamoj-cyber.github.io/kamoj-driver-web/","cleartext":false},"plugins":{"SplashScreen":{"launchShowDuration":1800,"backgroundColor":"#0a1f44","showSpinner":false},"StatusBar":{"style":"DARK","backgroundColor":"#0a1f44"}}}
