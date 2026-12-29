@@ -17,16 +17,17 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
       - name: Siapkan Capacitor
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           mkdir -p www
-          cp index.html driver.html admin.html manifest.json icon.svg www/ 2>/dev/null || true
           printf '<!doctype html><meta http-equiv="refresh" content="0;url=https://jasadesainerkamoj-cyber.github.io/kamoj-driver-web/">' > www/index.html
           printf '%s' '{"appId":"com.kamojek.driver","appName":"KamOjek","webDir":"www","server":{"url":"https://jasadesainerkamoj-cyber.github.io/kamoj-driver-web/","cleartext":false}}' > capacitor.config.json
           npx cap add android
+          printf '%s\n' 'KamOjek Android Studio' 'Buka folder android di Android Studio, tunggu Gradle sync, lalu Run atau Build APK.' 'Web live: https://jasadesainerkamoj-cyber.github.io/kamoj-driver-web/' > BACA-ANDROID-STUDIO.txt
+          zip -r KamOjek-AndroidStudio.zip android capacitor.config.json package.json www BACA-ANDROID-STUDIO.txt -x 'android/app/build/*' 'android/build/*' 'android/.gradle/*'
       - name: Build APK debug
         run: |
           cd android
@@ -36,10 +37,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: KamOjek-APK
-          path: KamOjek.apk
+          path: |
+            KamOjek.apk
+            KamOjek-AndroidStudio.zip
       - name: Terbitkan Release APK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete apk-latest --yes --cleanup-tag || true
-          gh release create apk-latest KamOjek.apk --title 'KamOjek APK' --notes 'APK KamOjek (debug, siap install). Buka web KamOjek live di dalam aplikasi.'
+          gh release create apk-latest KamOjek.apk KamOjek-AndroidStudio.zip --title 'KamOjek APK + Android Studio' --notes 'KamOjek.apk siap install. KamOjek-AndroidStudio.zip berisi proyek folder android untuk dibuka di Android Studio.'
