@@ -38,7 +38,7 @@ d.querySelector('#kGoogle').onclick=function(){alert('Google Sign-In belum aktif
 d.querySelector('#kTerms').onclick=function(){legal('Ketentuan Penggunaan','KamOjek adalah layanan pemesanan perjalanan dan pengiriman lokal. Harga, rute, dan ketersediaan pengemudi ditampilkan sebelum pemesanan. Pengguna wajib memberikan data yang benar, menjaga keamanan PIN, dan tidak menyalahgunakan layanan. Pembayaran tunai/QRIS mengikuti nominal yang disepakati di aplikasi.');};
 d.querySelector('#kPrivacy').onclick=function(){legal('Kebijakan Privasi','KamOjek memakai nama, nomor ponsel, lokasi jemput/tujuan, dan riwayat order untuk menjalankan layanan. Data sesi tersimpan di perangkat ini. Lokasi hanya dipakai saat fitur GPS diaktifkan. Hubungi admin KamOjek untuk meminta penghapusan data.');};
 var m=document.createElement('div');m.id='kamojLegal';m.innerHTML='<div class=box><h2></h2><p class=isi></p><button onclick="document.getElementById(\'kamojLegal\').style.display=\'none\'" style="width:100%;padding:14px;border:0;border-radius:12px;background:#111;color:#fff;font-weight:700">Tutup</button></div>';document.body.appendChild(m);}
-function ready(){clean();onboard();new MutationObserver(function(){clean();}).observe(document.body,{childList:true,subtree:true});}
+function ready(){clean();new MutationObserver(function(){clean();}).observe(document.body,{childList:true,subtree:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();})();
 /* Beranda dark KamOjek */
 (function(){var css=document.createElement('style');css.textContent=`
