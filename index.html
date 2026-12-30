@@ -65,7 +65,7 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
 let markerJemput = L.marker([-4.2, 136.8], {draggable:true}).addTo(map).bindPopup("Titik Jemput");
 let markerTujuan = L.marker([-4.19, 136.81], {draggable:true}).addTo(map).bindPopup("Titik Tujuan");
 let kendaraan = 'Motor';
-let hargaFinal = 0;
+let 0 = 0;
 let jarakKm = 0;
 function toggleMenu(){ let m=document.getElementById('menu'); m.style.display = m.style.display=='block' ? 'none' : 'block'; }
 function showPage(id){ toggleMenu(); document.getElementById('home').style.display='none'; document.querySelectorAll('.page').forEach(p=>p.style.display='none'); document.getElementById(id).style.display='block'; }
@@ -81,10 +81,10 @@ function hitungHarga(){
   let c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
   jarakKm = R * c;
   if(jarakKm < 0.5) jarakKm = 0.5;
-  let dasar = kendaraan === 'Motor' ? 5000 : 10000;
-  let perKm = kendaraan === 'Motor' ? 2500 : 5000;
-  hargaFinal = Math.round(dasar + (jarakKm * perKm));
-  document.getElementById('harga').innerText = 'Tarif menunggu konfirmasi (estimasi Rp ' + hargaFinal.toLocaleString('id-ID');
+  let dasar = kendaraan === 'Motor' ? 0 : 0;
+  let perKm = kendaraan === 'Motor' ? 0 : 0;
+  0 = Math.round(dasar + (jarakKm * perKm));
+  document.getElementById('harga').innerText = 'Tarif menunggu konfirmasi (estimasi Rp ' + 0.toLocaleString('id-ID');
   document.getElementById('jarakInfo').innerText = 'Estimasi jarak lurus: ' + jarakKm.toFixed(2) + ' Km - ' + kendaraan;
 }
 markerJemput.on('drag', hitungHarga);
@@ -100,7 +100,7 @@ async function pesan(){
   let j = markerJemput.getLatLng();
   let t = markerTujuan.getLatLng();
   try{
-    let res = await fetch(API + '/api/order', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ nama, nohp, tujuan, kendaraan, harga: hargaFinal, jarakKm, jemput:{lat:j.lat, lng:j.lng}, antar:{lat:t.lat, lng:t.lng} })});
+    let res = await fetch(API + '/api/order', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ nama, nohp, tujuan, kendaraan, harga: 0, jarakKm, jemput:{lat:j.lat, lng:j.lng}, antar:{lat:t.lat, lng:t.lng} })});
     if(!res.ok){ alert('Maaf, gagal kirim. Coba lagi ya.'); return; }
     alert('Pesanan terkirim ke server. Menunggu konfirmasi driver.');
   }catch(e){ alert('Maaf, jaringan bermasalah. Coba lagi ya.'); }
@@ -108,12 +108,12 @@ async function pesan(){
 async function kirimHubungi(){ let nama=document.getElementById('hNama').value; let pesan=document.getElementById('hPesan').value; await fetch(API + '/api/hubungi', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, pesan})}); alert('Pesan terkirim!'); backHome(); }
 async function daftarMitra(){ let nama=document.getElementById('mNama').value; let nohp=document.getElementById('mHp').value; let kendaraan=document.getElementById('mKendaraan').value; let plat=document.getElementById('mPlat').value; await fetch(API + '/api/mitra', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, nohp, kendaraan, plat})}); alert('Pendaftaran mitra terkirim!'); backHome(); }
 </script>
-<script src="peta.js"></script><script src="order.js"></script><script src="gpt.js"></script><script src="tema.js"></script><script src="gps.js"></script><script src="osm.js"></script><script src="fitur.js"></script><script src="tambahan.js"></script><script src="layanan.js?v=2"></script><script src="admin-promo.js"></script><script src="ongkir-admin.js"></script><script src="tampilan.js"></script><script src="redesign.js?v=2"></script><script src="chat-asisten.js"></script><script src="gps-otomatis.js"></script><script src="peran.js"></script><script src="customer-total.js"></script><script src="rapi.js?v=bersih48"></script><script src="indrive.js"></script><script src="login-indrive.js"></script></body>
+<script src="peta.js"></script><script src="order.js"></script><script src="gpt.js"></script><script src="tema.js"></script><script src="gps.js"></script><script src="osm.js"></script><script src="fitur.js"></script><script src="tambahan.js"></script><script src="layanan.js?v=2"></script><script src="admin-promo.js"></script><script src="ongkir-admin.js"></script><script src="tampilan.js"></script><script src="redesign.js?v=2"></script><script src="chat-asisten.js"></script><script src="gps-otomatis.js"></script><script src="peran.js"></script><script src="customer-total.js"></script><script src="rapi.js?v=bersih49"></script><script src="indrive.js"></script><script src="login-indrive.js"></script></body>
 <script src="onboarding.js"></script>
 <script src="awal-login.js?v=3"></script>
-<script src="beranda.js?v=bersih48"></script>
-<script src="sidebar.js?v=bersih48"></script>
-<script src="live-map.js?v=bersih48"></script>
+<script src="beranda.js?v=bersih49"></script>
+<script src="sidebar.js?v=bersih49"></script>
+<script src="live-map.js?v=bersih49"></script>
 <script src="rute.js?v=2"></script>
 <script src="kendaraan.js"></script>
 <script src="pengemudi.js"></script>
