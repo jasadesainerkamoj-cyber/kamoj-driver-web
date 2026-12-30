@@ -84,8 +84,8 @@ function hitungHarga(){
   let dasar = kendaraan === 'Motor' ? 5000 : 10000;
   let perKm = kendaraan === 'Motor' ? 2500 : 5000;
   hargaFinal = Math.round(dasar + (jarakKm * perKm));
-  document.getElementById('harga').innerText = 'Harga: Rp ' + hargaFinal.toLocaleString('id-ID');
-  document.getElementById('jarakInfo').innerText = 'Jarak: ' + jarakKm.toFixed(2) + ' Km - ' + kendaraan;
+  document.getElementById('harga').innerText = 'Estimasi harga: Rp ' + hargaFinal.toLocaleString('id-ID');
+  document.getElementById('jarakInfo').innerText = 'Estimasi jarak lurus: ' + jarakKm.toFixed(2) + ' Km - ' + kendaraan;
 }
 markerJemput.on('drag', hitungHarga);
 markerJemput.on('dragend', hitungHarga);
