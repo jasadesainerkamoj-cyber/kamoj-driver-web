@@ -149,3 +149,4 @@ setInterval(function(){var d=document.querySelector('#kamojSide .drawer');if(d&&
 setInterval(function(){if(document.getElementById('kamojHome'))document.querySelectorAll('nav').forEach(function(n){if(n.textContent.includes('Beranda')&&n.textContent.includes('Layanan'))n.style.display='none';});},500);
 /* Handle besar */
 (function(){var s=document.createElement('style');s.textContent='#kamojHome{user-select:none}#kamojHandle{width:160px!important;height:30px!important;background:transparent!important;position:relative}#kamojHandle:after{content:"";position:absolute;left:52px;top:10px;width:56px;height:6px;border-radius:99px;background:#888}';document.head.appendChild(s);})();
+setInterval(function(){var h=document.getElementById('kamojHome'),p=document.getElementById('kamojPin2'),c=document.getElementById('kamojPickupCard');var up=h&&h.offsetHeight>300;if(p)p.style.visibility=up?'hidden':'visible';if(c)c.style.visibility=up?'hidden':'visible';},300);
