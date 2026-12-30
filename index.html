@@ -28,9 +28,9 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 </style>
 </head>
 <body>
-<header><b>KamOj</b><button id="burger" onclick="toggleMenu()">☰</button></header>
+<header><b>KamOjek</b><button id="burger" onclick="toggleMenu()">☰</button></header>
 <div id="menu">
-<a href="#" onclick="showPage('tentang')">Tentang KamOj</a>
+<a href="#" onclick="showPage('tentang')">Tentang KamOjek</a>
 <a href="#" onclick="showPage('visi')">Visi Misi</a>
 <a href="#" onclick="showPage('hubungi')">Hubungi Kami</a>
 <a href="#" onclick="showPage('mitra')">Daftar Mitra</a>
@@ -48,14 +48,14 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 <button id="btnMotor" class="active" onclick="setL('Motor',this)">Motor</button>
 <button id="btnMobil" onclick="setL('Mobil',this)">Mobil</button>
 </div>
-<div id="harga">Harga: -</div>
+<div id="harga">Estimasi harga: -</div>
 <div id="jarakInfo" style="text-align:center;font-size:13px;color:#666"></div>
 <button id="pesan" onclick="pesan()">PESAN SEKARANG</button>
 <p style="text-align:center;font-size:12px;color:#888;margin-top:8px">Order langsung ke driver terdekat dari titik jemput kamu</p>
 </div>
 </div>
-<div id="tentang" class="page"><h2>Tentang KamOj</h2><p>KamOj adalah ojek lokal Kamora, Papua. Dibuat untuk warga Kamora biar pesan ojek lebih cepat, harga jelas, dan driver-nya orang Kamora sendiri.</p><button onclick="backHome()">Kembali</button></div>
-<div id="visi" class="page"><h2>Visi Misi</h2><p><b>Visi:</b> Jadi transportasi andalan warga Kamora yang cepat, aman, dan terjangkau.</p><br><p><b>Misi:</b><br>1. Harga jelas sesuai jarak<br>2. Driver terdekat yang melayani<br>3. Warga Kamora saling bantu lewat KamOj</p><button onclick="backHome()">Kembali</button></div>
+<div id="tentang" class="page"><h2>Tentang KamOjek</h2><p>KamOjek adalah ojek lokal Timika, Papua. Dibuat untuk warga Timika biar pesan ojek lebih cepat, harga jelas, dan driver-nya orang Timika sendiri.</p><button onclick="backHome()">Kembali</button></div>
+<div id="visi" class="page"><h2>Visi Misi</h2><p><b>Visi:</b> Jadi transportasi andalan warga Timika yang cepat, aman, dan terjangkau.</p><br><p><b>Misi:</b><br>1. Harga jelas sesuai jarak<br>2. Driver terdekat yang melayani<br>3. Warga Timika saling bantu lewat KamOjek</p><button onclick="backHome()">Kembali</button></div>
 <div id="hubungi" class="page"><h2>Hubungi Kami</h2><input id="hNama" placeholder="Nama"><textarea id="hPesan" placeholder="Tulis pesan kamu..."></textarea><button id="pesan" onclick="kirimHubungi()">Kirim Pesan</button><br><br><button onclick="backHome()">Kembali</button></div>
 <div id="mitra" class="page"><h2>Daftar Mitra</h2><input id="mNama" placeholder="Nama Lengkap"><input id="mHp" placeholder="No HP"><select id="mKendaraan"><option value="Motor">Motor</option><option value="Mobil">Mobil</option></select><input id="mPlat" placeholder="Plat Nomor"><button id="pesan" onclick="daftarMitra()">Daftar Jadi Mitra</button><br><br><button onclick="backHome()">Kembali</button></div>
 <script>
@@ -108,12 +108,12 @@ async function pesan(){
 async function kirimHubungi(){ let nama=document.getElementById('hNama').value; let pesan=document.getElementById('hPesan').value; await fetch(API + '/api/hubungi', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, pesan})}); alert('Pesan terkirim!'); backHome(); }
 async function daftarMitra(){ let nama=document.getElementById('mNama').value; let nohp=document.getElementById('mHp').value; let kendaraan=document.getElementById('mKendaraan').value; let plat=document.getElementById('mPlat').value; await fetch(API + '/api/mitra', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nama, nohp, kendaraan, plat})}); alert('Pendaftaran mitra terkirim!'); backHome(); }
 </script>
-<script src="peta.js"></script><script src="order.js"></script><script src="gpt.js"></script><script src="tema.js"></script><script src="gps.js"></script><script src="osm.js"></script><script src="fitur.js"></script><script src="tambahan.js"></script><script src="layanan.js?v=2"></script><script src="admin-promo.js"></script><script src="ongkir-admin.js"></script><script src="tampilan.js"></script><script src="redesign.js?v=2"></script><script src="chat-asisten.js"></script><script src="gps-otomatis.js"></script><script src="peran.js"></script><script src="customer-total.js"></script><script src="rapi.js?v=bersih41"></script><script src="indrive.js"></script><script src="login-indrive.js"></script></body>
+<script src="peta.js"></script><script src="order.js"></script><script src="gpt.js"></script><script src="tema.js"></script><script src="gps.js"></script><script src="osm.js"></script><script src="fitur.js"></script><script src="tambahan.js"></script><script src="layanan.js?v=2"></script><script src="admin-promo.js"></script><script src="ongkir-admin.js"></script><script src="tampilan.js"></script><script src="redesign.js?v=2"></script><script src="chat-asisten.js"></script><script src="gps-otomatis.js"></script><script src="peran.js"></script><script src="customer-total.js"></script><script src="rapi.js?v=bersih42"></script><script src="indrive.js"></script><script src="login-indrive.js"></script></body>
 <script src="onboarding.js"></script>
 <script src="awal-login.js?v=3"></script>
-<script src="beranda.js?v=bersih41"></script>
+<script src="beranda.js?v=bersih42"></script>
 <script src="sidebar.js"></script>
-<script src="live-map.js?v=bersih41"></script>
+<script src="live-map.js?v=bersih42"></script>
 <script src="rute.js?v=2"></script>
 <script src="kendaraan.js"></script>
 <script src="pengemudi.js"></script>
